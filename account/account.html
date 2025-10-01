@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Settings - Hunter's Terminal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="grid-bg"></div>
+    <div class="scan-lines"></div>
+    <div class="particles" id="particles"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar glass">
+        <div class="nav-container">
+            <div class="nav-brand" onclick="window.location.href='index.html'">
+                <div class="nav-logo glass">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="13,2 3,14 12,14 11,22 21,10 12,10 13,2"></polygon>
+                    </svg>
+                </div>
+                <span class="nav-title">Hunter's Terminal</span>
+            </div>
+
+            <div class="nav-menu">
+                <a href="tools.html" class="nav-link">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+                    </svg>
+                    <span>Tools</span>
+                </a>
+                <a href="dashboard.html" class="nav-link">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="9" y1="9" x2="9" y2="15"></line>
+                        <line x1="15" y1="9" x2="15" y2="15"></line>
+                    </svg>
+                    <span>Dashboard</span>
+                </a>
+                <a href="account.html" class="nav-link active">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                    <span>Account</span>
+                </a>
+                <a href="billing.html" class="nav-link">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+                        <line x1="1" y1="10" x2="23" y2="10"></line>
+                    </svg>
+                    <span>Billing</span>
+                </a>
+                <a href="help.html" class="nav-link">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                    </svg>
+                    <span>Help</span>
+                </a>
+                <button class="nav-link" onclick="logout()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                        <polyline points="16,17 21,12 16,7"></polyline>
+                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="container">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1>Account Settings</h1>
+                <p>Manage your profile, security, and preferences</p>
+            </div>
+
+            <!-- Account Tabs -->
+            <div class="account-layout">
+                <!-- Tab Navigation -->
+                <div class="account-nav glass">
+                    <div class="nav-tabs">
+                        <button class="nav-tab active" data-tab="profile">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                            <span>Profile</span>
+                        </button>
+                        <button class="nav-tab" data-tab="security">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                <circle cx="12" cy="16" r="1"></circle>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                            </svg>
+                            <span>Security</span>
+                        </button>
+                        <button class="nav-tab" data-tab="sessions">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                                <line x1="8" y1="21" x2="16" y2="21"></line>
+                                <line x1="12" y1="17" x2="12" y2="21"></line>
+                            </svg>
+                            <span>Sessions & Devices</span>
+                        </button>
+                        <button class="nav-tab" data-tab="notifications">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                            </svg>
+                            <span>Notifications</span>
+                        </button>
+                        <button class="nav-tab" data-tab="connections">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                                <rect x="2" y="9" width="4" height="12"></rect>
+                                <circle cx="4" cy="4" r="2"></circle>
+                            </svg>
+                            <span>Connections</span>
+                        </button>
+                        <button class="nav-tab" data-tab="privacy">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="3"></circle>
+                                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1 1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                            </svg>
+                            <span>Privacy</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tab Content -->
+                <div class="account-content">
+                    <!-- Profile Tab -->
+                    <div class="tab-content active" id="profile">
+                        <div class="tab-header">
+                            <h2>Profile Information</h2>
+                            <p>Update your personal information and preferences</p>
+                        </div>
+
+                        <div class="profile-form glass">
+                            <form id="profileForm">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="displayName">Display Name</label>
+                                        <input type="text" id="displayName" class="form-input" value="Alex Chen">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="username">Username</label>
+                                        <input type="text" id="username" class="form-input" value="alexchen" readonly>
+                                        <small class="form-help">Username cannot be changed</small>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="email">Email Address</label>
+                                        <input type="email" id="email" class="form-input" value="alex@example.com" readonly>
+                                        <small class="form-help">
+                                            <a href="#security" class="link" onclick="switchTab('security')">Change email in Security settings</a>
+                                        </small>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="timezone">Timezone</label>
+                                        <select id="timezone" class="form-input">
+                                            <option value="UTC-8">UTC-8 (Pacific Time)</option>
+                                            <option value="UTC-5">UTC-5 (Eastern Time)</option>
+                                            <option value="UTC+0">UTC+0 (GMT)</option>
+                                            <option value="UTC+1">UTC+1 (Central European Time)</option>
+                                        </select>
+                                        <small class="form-help">
+                                            <a href="help.html#timezones" class="link">How timezone affects logs</a>
+                                        </small>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="locale">Language</label>
+                                        <select id="locale" class="form-input">
+                                            <option value="en">English</option>
+                                            <option value="es">Español</option>
+                                            <option value="fr">Français</option>
+                                            <option value="de">Deutsch</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="avatar">Avatar</label>
+                                        <div class="avatar-upload">
+                                            <div class="current-avatar">
+                                                <div class="user-avatar glass">
+                                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                                        <circle cx="12" cy="7" r="4"></circle>
+                                                    </svg>
+                                                </div>
+                                            </div>
+                                            <div class="avatar-actions">
+                                                <button type="button" class="glass-button" onclick="uploadAvatar()">Upload New</button>
+                                                <button type="button" class="glass-button" onclick="removeAvatar()">Remove</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="bio">Bio</label>
+                                    <textarea id="bio" class="form-input" rows="3" maxlength="280" placeholder="Tell us about yourself...">Cybersecurity researcher and bug hunter</textarea>
+                                    <small class="form-help">280 characters maximum</small>
+                                </div>
+
+                                <div class="form-actions">
+                                    <button type="submit" class="cyber-button">Save Changes</button>
+                                    <button type="button" class="glass-button" onclick="resetProfile()">Reset</button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <div class="profile-links glass">
+                            <h3>Quick Links</h3>
+                            <div class="link-list">
+                                <a href="#security" class="profile-link" onclick="switchTab('security')">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                        <circle cx="12" cy="16" r="1"></circle>
+                                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                                    </svg>
+                                    <span>Change email or password</span>
+                                </a>
+                                <a href="help.html#timezones" class="profile-link">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <polyline points="12,6 12,12 16,14"></polyline>
+                                    </svg>
+                                    <span>Timezone help</span>
+                                </a>
+                                <a href="#privacy" class="profile-link" onclick="switchTab('privacy')">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                                        <line x1="12" y1="9" x2="12" y2="13"></line>
+                                        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                                    </svg>
+                                    <span>Delete account</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Security Tab -->
+                    <div class="tab-content" id="security">
+                        <div class="tab-header">
+                            <h2>Security Settings</h2>
+                            <p>Manage your account security and authentication</p>
+                        </div>
+
+                        <!-- Re-auth Banner -->
+                        <div class="alert alert-info" id="reauthBanner" style="display: none;">
+                            <div class="alert-content">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <line x1="12" y1="16" x2="12" y2="12"></line>
+                                    <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                                </svg>
+                                <span>Please re-authenticate to access sensitive security settings</span>
+                                <button class="cyber-button" onclick="reauthenticate()">Re-authenticate</button>
+                            </div>
+                        </div>
+
+                        <div class="security-sections">
+                            <!-- Change Email -->
+                            <div class="security-section glass">
+                                <h3>Email Address</h3>
+                                <div class="security-content">
+                                    <div class="current-setting">
+                                        <span class="setting-label">Current email:</span>
+                                        <span class="setting-value">alex@example.com</span>
+                                        <span class="status-badge verified">Verified</span>
+                                    </div>
+                                    <form class="security-form" id="emailForm">
+                                        <div class="form-group">
+                                            <label for="newEmail">New Email Address</label>
+                                            <input type="email" id="newEmail" class="form-input" placeholder="Enter new email">
+                                        </div>
+                                        <button type="submit" class="cyber-button">Send Verification Link</button>
+                                    </form>
+                                    <small class="form-help">
+                                        <a href="help.html#email-verify" class="link">Email verification help</a>
+                                    </small>
+                                </div>
+                            </div>
+
+                            <!-- Change Password -->
+                            <div class="security-section glass">
+                                <h3>Password</h3>
+                                <div class="security-content">
+                                    <div class="current-setting">
+                                        <span class="setting-label">Last changed:</span>
+                                        <span class="setting-value">90 days ago</span>
+                                        <span class="status-badge warning">Needs Update</span>
+                                    </div>
+                                    <form class="security-form" id="passwordForm">
+                                        <div class="form-group">
+                                            <label for="currentPassword">Current Password</label>
+                                            <div class="password-input">
+                                                <input type="password" id="currentPassword" class="form-input" placeholder="Enter current password">
+                                                <button type="button" class="password-toggle" onclick="togglePassword('currentPassword')">
+                                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="eye-open">
+                                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                                        <circle cx="12" cy="12" r="3"></circle>
+                                                    </svg>
+                                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="eye-closed" style="display: none;">
+                                                        <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                                                        <line x1="1" y1="1" x2="23" y2="23"></line>
+                                                    </svg>
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="newPassword">New Password</label>
+                                            <div class="password-input">
+                                                <input type="password" id="newPassword" class="form-input" placeholder="Enter new password">
+                                                <button type="button" class="password-toggle" onclick="togglePassword('newPassword')">
+                                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="eye-open">
+                                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                                        <circle cx="12" cy="12" r="3"></circle>
+                                                    </svg>
+                                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="eye-closed" style="display: none;">
+                                                        <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                                                        <line x1="1" y1="1" x2="23" y2="23"></line>
+                                                    </svg>
+                                                </button>
+                                            </div>
+                                            <div class="password-strength" id="passwordStrength">
+                                                <div class="strength-bar">
+                                                    <div class="strength-fill" style="width: 0%"></div>
+                                                </div>
+                                                <span class="strength-text">Password strength</span>
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="confirmPassword">Confirm New Password</label>
+                                            <input type="password" id="confirmPassword" class="form-input" placeholder="Confirm new password">
+                                        </div>
+                                        <button type="submit" class="cyber-button">Update Password</button>
+                                    </form>
+                                    <small class="form-help">
+                                        <a href="help.html#password-policy" class="link">Password policy</a>
+                                    </small>
+                                </div>
+                            </div>
+
+                            <!-- Two-Factor Authentication -->
+                            <div class="security-section glass">
+                                <h3>Two-Factor Authentication</h3>
+                                <div class="security-content">
+                                    <div class="current-setting">
+                                        <span class="setting-label">Status:</span>
+                                        <span class="setting-value">Enabled with authenticator app</span>
+                                        <span class="status-badge verified">Active</span>
+                                    </div>
+                                    <div class="tfa-info">
+                                        <p>Last verified: 2 hours ago</p>
+                                        <p>Backup codes: 8 remaining</p>
+                                    </div>
+                                    <div class="tfa-actions">
+                                        <button class="glass-button" onclick="disable2FA()">Disable 2FA</button>
+                                        <button class="glass-button" onclick="regenerateBackupCodes()">Regenerate Backup Codes</button>
+                                        <button class="glass-button" onclick="downloadBackupCodes()">Download Backup Codes</button>
+                                    </div>
+                                    <small class="form-help">
+                                        <a href="help.html#totp-setup" class="link">TOTP setup guide</a>
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="security-links glass">
+                            <h3>Security Resources</h3>
+                            <div class="link-list">
+                                <a href="#sessions" class="profile-link" onclick="switchTab('sessions')">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                                        <line x1="8" y1="21" x2="16" y2="21"></line>
+                                        <line x1="12" y1="17" x2="12" y2="21"></line>
+                                    </svg>
+                                    <span>Manage sessions and devices</span>
+                                </a>
+                                <a href="#notifications" class="profile-link" onclick="switchTab('notifications')">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                                        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                                    </svg>
+                                    <span>Security alert preferences</span>
+                                </a>
+                                <a href="help.html#contact?topic=security" class="profile-link">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                                        <line x1="12" y1="9" x2="12" y2="13"></line>
+                                        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                                    </svg>
+                                    <span>Report suspicious activity</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sessions Tab -->
+                    <div class="tab-content" id="sessions">
+                        <div class="tab-header">
+                            <h2>Sessions & Devices</h2>
+                            <p>Manage your active sessions and connected devices</p>
+                        </div>
+
+                        <div class="sessions-actions glass">
+                            <div class="bulk-actions">
+                                <button class="glass-button" onclick="revokeSelected()">Revoke Selected</button>
+                                <button class="glass-button" onclick="revokeAllOthers()">Revoke All Others</button>
+                            </div>
+                        </div>
+
+                        <div class="sessions-table glass">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>
+                                            <input type="checkbox" id="selectAll" onchange="toggleSelectAll()">
+                                        </th>
+                                        <th>Device</th>
+                                        <th>Location</th>
+                                        <th>IP Address</th>
+                                        <th>Last Seen</th>
+                                        <th>Created</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="current-session">
+                                        <td>
+                                            <input type="checkbox" disabled>
+                                        </td>
+                                        <td>
+                                            <div class="device-info">
+                                                <div class="device-icon">
+                                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                        <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                                                        <line x1="8" y1="21" x2="16" y2="21"></line>
+                                                        <line x1="12" y1="17" x2="12" y2="21"></line>
+                                                    </svg>
+                                                </div>
+                                                <div class="device-details">
+                                                    <strong>Chrome on macOS</strong>
+                                                    <span class="current-badge">Current Session</span>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>San Francisco, CA</td>
+                                        <td>192.168.1.***</td>
+                                        <td>Active now</td>
+                                        <td>2 hours ago</td>
+                                        <td><span class="status-badge active">Active</span></td>
+                                        <td>
+                                            <span class="text-mute">Current</span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <input type="checkbox" class="session-checkbox" value="session-2">
+                                        </td>
+                                        <td>
+                                            <div class="device-info">
+                                                <div class="device-icon">
+                                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                        <rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect>
+                                                        <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                                                    </svg>
+                                                </div>
+                                                <div class="device-details">
+                                                    <strong>Safari on iPhone</strong>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>San Francisco, CA</td>
+                                        <td>192.168.1.***</td>
+                                        <td>1 day ago</td>
+                                        <td>3 days ago</td>
+                                        <td><span class="status-badge active">Active</span></td>
+                                        <td>
+                                            <button class="action-btn delete" onclick="revokeSession('session-2')">Revoke</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <input type="checkbox" class="session-checkbox" value="session-3">
+                                        </td>
+                                        <td>
+                                            <div class="device-info">
+                                                <div class="device-icon">
+                                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                        <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                                                        <line x1="8" y1="21" x2="16" y2="21"></line>
+                                                        <line x1="12" y1="17" x2="12" y2="21"></line>
+                                                    </svg>
+                                                </div>
+                                                <div class="device-details">
+                                                    <strong>Firefox on Windows</strong>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>New York, NY</td>
+                                        <td>203.0.113.***</td>
+                                        <td>3 days ago</td>
+                                        <td>1 week ago</td>
+                                        <td><span class="status-badge active">Active</span></td>
+                                        <td>
+                                            <button class="action-btn delete" onclick="revokeSession('session-3')">Revoke</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="empty-state" id="sessionsEmptyState" style="display: none;">
+                            <div class="empty-icon">
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                                    <line x1="8" y1="21" x2="16" y2="21"></line>
+                                    <line x1="12" y1="17" x2="12" y2="21"></line>
+                                </svg>
+                            </div>
+                            <h4>Only your current session is active</h4>
+                            <p>You'll see other devices and sessions here when you sign in from different locations</p>
+                        </div>
+
+                        <div class="sessions-help glass">
+                            <h3>Session Information</h3>
+                            <div class="link-list">
+                                <a href="help.html#sessions" class="profile-link">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                                        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                                    </svg>
+                                    <span>What is a session?</span>
+                                </a>
+                                <a href="#security" class="profile-link" onclick="switchTab('security')">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                        <circle cx="12" cy="16" r="1"></circle>
+                                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                                    </svg>
+                                    <span>Security settings</span>
+                                </a>
+                                <a href="help.html#contact?topic=security" class="profile-link">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                                        <line x1="12" y1="9" x2="12" y2="13"></line>
+                                        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                                    </svg>
+                                    <span>Report suspicious activity</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Notifications Tab -->
+                    <div class="tab-content" id="notifications">
+                        <div class="tab-header">
+                            <h2>Notification Preferences</h2>
+                            <p>Control how and when you receive notifications</p>
+                        </div>
+
+                        <div class="notifications-form glass">
+                            <form id="notificationsForm">
+                                <div class="notification-section">
+                                    <h3>Security Alerts</h3>
+                                    <p class="section-desc">Important security notifications (recommended)</p>
+                                    
+                                    <div class="notification-item">
+                                        <div class="notification-info">
+                                            <strong>Login alerts</strong>
+                                            <span>New sign-ins from unrecognized devices</span>
+                                        </div>
+                                        <div class="toggle-switch">
+                                            <input type="checkbox" id="loginAlerts" checked>
+                                            <label for="loginAlerts"></label>
+                                        </div>
+                                    </div>
+
+                                    <div class="notification-item">
+                                        <div class="notification-info">
+                                            <strong>Password changes</strong>
+                                            <span>When your password is changed</span>
+                                        </div>
+                                        <div class="toggle-switch">
+                                            <input type="checkbox" id="passwordAlerts" checked>
+                                            <label for="passwordAlerts"></label>
+                                        </div>
+                                    </div>
+
+                                    <div class="notification-item">
+                                        <div class="notification-info">
+                                            <strong>2FA changes</strong>
+                                            <span>When 2FA is enabled or disabled</span>
+                                        </div>
+                                        <div class="toggle-switch">
+                                            <input type="checkbox" id="tfaAlerts" checked>
+                                            <label for="tfaAlerts"></label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="notification-section">
+                                    <h3>Product Updates</h3>
+                                    <p class="section-desc">New features and improvements</p>
+                                    
+                                    <div class="notification-item">
+                                        <div class="notification-info">
+                                            <strong>New tools</strong>
+                                            <span>When new reconnaissance tools are added</span>
+                                        </div>
+                                        <div class="toggle-switch">
+                                            <input type="checkbox" id="newTools" checked>
+                                            <label for="newTools"></label>
+                                        </div>
+                                    </div>
+
+                                    <div class="notification-item">
+                                        <div class="notification-info">
+                                            <strong>Feature updates</strong>
+                                            <span>Platform improvements and new features</span>
+                                        </div>
+                                        <div class="toggle-switch">
+                                            <input type="checkbox" id="featureUpdates" checked>
+                                            <label for="featureUpdates"></label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="notification-section">
+                                    <h3>Marketing & Promotions</h3>
+                                    <p class="section-desc">Special offers and announcements</p>
+                                    
+                                    <div class="notification-item">
+                                        <div class="notification-info">
+                                            <strong>Special offers</strong>
+                                            <span>Discounts and promotional campaigns</span>
+                                        </div>
+                                        <div class="toggle-switch">
+                                            <input type="checkbox" id="promotions">
+                                            <label for="promotions"></label>
+                                        </div>
+                                    </div>
+
+                                    <div class="notification-item">
+                                        <div class="notification-info">
+                                            <strong>Newsletter</strong>
+                                            <span>Monthly security tips and best practices</span>
+                                        </div>
+                                        <div class="toggle-switch">
+                                            <input type="checkbox" id="newsletter" checked>
+                                            <label for="newsletter"></label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="notification-section">
+                                    <h3>In-App Notifications</h3>
+                                    <p class="section-desc">Notifications within the platform</p>
+                                    
+                                    <div class="notification-item">
+                                        <div class="notification-info">
+                                            <strong>Scan completion</strong>
+                                            <span>When your scans finish running</span>
+                                        </div>
+                                        <div class="toggle-switch">
+                                            <input type="checkbox" id="scanCompletion" checked>
+                                            <label for="scanCompletion"></label>
+                                        </div>
+                                    </div>
+
+                                    <div class="notification-item">
+                                        <div class="notification-info">
+                                            <strong>Weekly summary</strong>
+                                            <span>Weekly activity and usage summary</span>
+                                        </div>
+                                        <div class="toggle-switch">
+                                            <input type="checkbox" id="weeklySummary">
+                                            <label for="weeklySummary"></label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-actions">
+                                    <button type="submit" class="cyber-button">Save Preferences</button>
+                                    <button type="button" class="glass-button" onclick="unsubscribeAll()">Unsubscribe from All Marketing</button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <div class="notifications-help glass">
+                            <h3>Notification Help</h3>
+                            <div class="link-list">
+                                <a href="help.html#privacy" class="profile-link">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="12" cy="12" r="3"></circle>
+                                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1 1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                                    </svg>
+                                    <span>Privacy policy</span>
+                                </a>
+                                <a href="help.html#email-categories" class="profile-link">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                        <polyline points="22,6 12,13 2,6"></polyline>
+                                    </svg>
+                                    <span>Email categories explained</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Connections Tab -->
+                    <div class="tab-content" id="connections">
+                        <div class="tab-header">
+                            <h2>Connected Accounts</h2>
+                            <p>Manage your OAuth connections and linked accounts</p>
+                        </div>
+
+                        <div class="connections-list glass">
+                            <div class="connection-item">
+                                <div class="connection-info">
+                                    <div class="connection-icon google">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                            <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                                            <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                                            <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                                            <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                                        </svg>
+                                    </div>
+                                    <div class="connection-details">
+                                        <strong>Google</strong>
+                                        <span>alex.chen@gmail.com</span>
+                                        <small>Connected 3 months ago</small>
+                                    </div>
+                                </div>
+                                <button class="action-btn delete" onclick="unlinkProvider('google')">Unlink</button>
+                            </div>
+
+                            <div class="connection-item">
+                                <div class="connection-info">
+                                    <div class="connection-icon github">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                                        </svg>
+                                    </div>
+                                    <div class="connection-details">
+                                        <strong>GitHub</strong>
+                                        <span>alexchen</span>
+                                        <small>Connected 1 month ago</small>
+                                    </div>
+                                </div>
+                                <button class="action-btn delete" onclick="unlinkProvider('github')">Unlink</button>
+                            </div>
+                        </div>
+
+                        <div class="add-connections glass">
+                            <h3>Add New Connection</h3>
+                            <p>Connect additional accounts for easier sign-in</p>
+                            <div class="provider-buttons">
+                                <button class="provider-btn google" onclick="connectProvider('google')" style="display: none;">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                                        <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                                        <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                                        <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                                    </svg>
+                                    <span>Connect Google</span>
+                                </button>
+                                <button class="provider-btn github" onclick="connectProvider('github')" style="display: none;">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                                    </svg>
+                                    <span>Connect GitHub</span>
+                                </button>
+                            </div>
+                            <p class="connections-note">All connected accounts are already linked</p>
+                        </div>
+
+                        <div class="connections-help glass">
+                            <h3>Account Linking</h3>
+                            <div class="link-list">
+                                <a href="help.html#account-linking" class="profile-link">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                                        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                                    </svg>
+                                    <span>Why connect accounts?</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Privacy Tab -->
+                    <div class="tab-content" id="privacy">
+                        <div class="tab-header">
+                            <h2>Privacy & Data</h2>
+                            <p>Control your data and privacy settings</p>
+                        </div>
+
+                        <div class="privacy-sections">
+                            <!-- Export Data -->
+                            <div class="privacy-section glass">
+                                <h3>Export Your Data</h3>
+                                <div class="privacy-content">
+                                    <p>Download a copy of all your data including scans, sessions, and account information.</p>
+                                    <div class="export-status">
+                                        <span class="status-label">Last export:</span>
+                                        <span class="status-value">Never</span>
+                                    </div>
+                                    <button class="cyber-button" onclick="requestExport()">Request Data Export</button>
+                                    <small class="form-help">
+                                        <a href="help.html#export-process" class="link">How the export process works</a>
+                                    </small>
+                                </div>
+                            </div>
+
+                            <!-- Delete Account -->
+                            <div class="privacy-section glass danger-section">
+                                <h3>Delete Account</h3>
+                                <div class="privacy-content">
+                                    <p>Permanently delete your account and all associated data. This action cannot be undone.</p>
+                                    <div class="danger-warning">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                                            <line x1="12" y1="9" x2="12" y2="13"></line>
+                                            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                                        </svg>
+                                        <span>This will permanently delete all your scans, sessions, and account data after a 30-day grace period.</span>
+                                    </div>
+                                    <button class="danger-button" onclick="requestDeletion()">Request Account Deletion</button>
+                                    <small class="form-help">
+                                        <a href="help.html#delete-account" class="link">Account deletion policy</a>
+                                    </small>
+                                </div>
+                            </div>
+
+                            <!-- Data Residency -->
+                            <div class="privacy-section glass">
+                                <h3>Data Residency</h3>
+                                <div class="privacy-content">
+                                    <p>Your data is stored in secure data centers located in the United States and European Union, in compliance with GDPR and other privacy regulations.</p>
+                                    <div class="residency-info">
+                                        <div class="residency-item">
+                                            <span class="residency-label">Primary region:</span>
+                                            <span class="residency-value">United States (us-west-2)</span>
+                                        </div>
+                                        <div class="residency-item">
+                                            <span class="residency-label">Backup region:</span>
+                                            <span class="residency-value">European Union (eu-west-1)</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="privacy-help glass">
+                            <h3>Privacy Resources</h3>
+                            <div class="link-list">
+                                <a href="help.html#export-process" class="profile-link">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                        <polyline points="7,10 12,15 17,10"></polyline>
+                                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                                    </svg>
+                                    <span>Export status and process</span>
+                                </a>
+                                <a href="help.html#delete-account" class="profile-link">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                                        <line x1="12" y1="9" x2="12" y2="13"></line>
+                                        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                                    </svg>
+                                    <span>Account deletion policy</span>
+                                </a>
+                                <a href="help.html#contact?topic=privacy" class="profile-link">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                        <polyline points="22,6 12,13 2,6"></polyline>
+                                    </svg>
+                                    <span>Contact Data Protection Officer</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <div class="toast-content">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20,6 9,17 4,12"></polyline>
+            </svg>
+            <span id="toastMessage">Settings saved successfully</span>
+        </div>
+    </div>
+
+    <script src="account.js"></script>
+</body>
+</html>

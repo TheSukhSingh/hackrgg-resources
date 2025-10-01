@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>hackr.gg - Revolutionary Hacking Tools Coming Soon</title>
+    <meta name="description" content="Join the hackr collective. Revolutionary cybersecurity and hacking tools launching soon. Be the first to access cutting-edge penetration testing suites.">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+        
+    <!-- Favicon -->
+    <link rel="icon" href="favicon.ico?v=2" type="image/x-icon">
+
+
+    <style>
+        /* CSS Variables */
+:root {
+    --bg-primary: #0B0B10;
+    --cyber-cyan: #00FFE0;
+    --plasma-violet: #A12DFF;
+    --hack-magenta: #FF007A;
+    --signal-green: #6CFF57;
+    --warning: #FFC857;
+    --text-main: #E5F1FF;
+    --text-mute: #7A8CA4;
+}
+
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-main);
+    overflow-x: hidden;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--cyber-cyan), var(--plasma-violet));
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, var(--plasma-violet), var(--hack-magenta));
+}
+
+/* Background Effects */
+.grid-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        linear-gradient(rgba(0, 255, 224, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 224, 0.1) 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: grid-move 20s linear infinite;
+    pointer-events: none;
+    z-index: -2;
+}
+
+@keyframes grid-move {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(50px, 50px); }
+}
+
+.scan-lines {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(
+        transparent 0%,
+        rgba(0, 255, 224, 0.03) 50%,
+        transparent 100%
+    );
+    background-size: 100% 4px;
+    animation: scan 3s linear infinite;
+    pointer-events: none;
+    z-index: -1;
+}
+
+@keyframes scan {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100vh); }
+}
+
+.particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: var(--cyber-cyan);
+    border-radius: 50%;
+    opacity: 0.6;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+}
+
+/* Glassmorphism Effects */
+.glass {
+    background: rgba(11, 11, 16, 0.3);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(0, 255, 224, 0.2);
+    box-shadow: 0 0 20px rgba(0, 255, 224, 0.1);
+    border-radius: 12px;
+}
+
+/* Glow Effects */
+.glow-cyan { 
+    box-shadow: 0 0 12px rgba(0, 255, 224, 0.35); 
+}
+
+.glow-violet { 
+    box-shadow: 0 0 12px rgba(161, 45, 255, 0.35); 
+}
+
+.glow-magenta { 
+    box-shadow: 0 0 12px rgba(255, 0, 122, 0.35); 
+}
+
+/* Main Hero Section */
+.hero-section {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    max-width: 800px;
+    width: 100%;
+}
+
+.hero-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 2rem;
+}
+
+.hero-icon {
+    padding: 1rem;
+    margin-right: 1rem;
+    color: var(--cyber-cyan);
+}
+
+.hero-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(2rem, 5vw, 4rem);
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+/* Terminal CLI */
+.cli-container {
+    padding: 1.5rem;
+    margin: 2rem auto;
+    text-align: left;
+    max-width: 500px;
+    font-family: 'Courier New', monospace;
+}
+
+.cli-prompt {
+    color: var(--cyber-cyan);
+    margin-bottom: 0.5rem;
+}
+
+.cli-text {
+    color: var(--text-main);
+    font-size: 1.125rem;
+    min-height: 1.5rem;
+}
+
+.cli-text.typing::after {
+    content: '▋';
+    animation: blink 1s infinite;
+    color: var(--cyber-cyan);
+}
+
+@keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+}
+
+/* Countdown */
+.countdown-container {
+    margin: 3rem 0;
+}
+
+.countdown-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    color: var(--text-main);
+}
+
+.countdown-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.countdown-item {
+    background: rgba(11, 11, 16, 0.3);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(0, 255, 224, 0.2);
+    border-radius: 12px;
+    padding: 1rem;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.countdown-item:hover {
+    box-shadow: 0 0 20px rgba(0, 255, 224, 0.3);
+    border-color: var(--cyber-cyan);
+}
+
+.countdown-number {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--cyber-cyan);
+    margin-bottom: 0.25rem;
+}
+
+.countdown-label {
+    font-size: 0.75rem;
+    color: var(--text-mute);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Description */
+.hero-description {
+    font-size: 1.125rem;
+    color: var(--text-mute);
+    margin-bottom: 3rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.7;
+}
+
+/* Email Signup */
+.email-signup-container {
+    margin-bottom: 3rem;
+}
+
+.email-signup {
+    padding: 2rem;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.signup-header {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.signup-icon {
+    color: var(--cyber-cyan);
+    margin-bottom: 0.75rem;
+}
+
+.signup-header h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 0.5rem;
+}
+
+.signup-header p {
+    color: var(--text-mute);
+    font-size: 0.875rem;
+}
+
+.signup-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.email-input {
+    padding: 0.75rem 1rem;
+    border: 1px solid rgba(0, 255, 224, 0.3);
+    background: transparent;
+    color: var(--text-main);
+    border-radius: 8px;
+    outline: none;
+    transition: all 0.3s ease;
+    font-family: inherit;
+}
+
+.email-input::placeholder {
+    color: var(--text-mute);
+}
+
+.email-input:focus {
+    border-color: var(--cyber-cyan);
+    box-shadow: 0 0 12px rgba(0, 255, 224, 0.35);
+}
+
+/* Cyber Button */
+.cyber-button {
+    position: relative;
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 50px;
+    background: var(--bg-primary);
+    color: var(--cyber-cyan);
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-family: inherit;
+    font-size: 0.875rem;
+}
+
+.cyber-button::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, var(--cyber-cyan), var(--plasma-violet), var(--hack-magenta), var(--cyber-cyan));
+    border-radius: 52px;
+    z-index: -1;
+    background-size: 200% 200%;
+    animation: gradient-shift 3s ease infinite;
+}
+
+.cyber-button::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--bg-primary);
+    border-radius: 48px;
+    z-index: -1;
+    transition: all 0.3s ease;
+}
+
+.cyber-button:hover {
+    transform: scale(1.04);
+    box-shadow: 
+        0 0 20px rgba(0, 255, 224, 0.4),
+        0 0 40px rgba(161, 45, 255, 0.2),
+        inset 0 0 20px rgba(0, 255, 224, 0.1);
+    color: var(--text-main);
+}
+
+.cyber-button:hover::after {
+    background: rgba(11, 11, 16, 0.8);
+}
+
+.cyber-button:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+}
+
+@keyframes gradient-shift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Email Success */
+.email-success {
+    padding: 2rem;
+    text-align: center;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.success-icon {
+    color: var(--signal-green);
+    margin-bottom: 1rem;
+}
+
+.email-success h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 0.5rem;
+}
+
+.email-success p {
+    color: var(--text-mute);
+}
+
+/* Social Links */
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.social-link {
+    padding: 0.75rem;
+    color: var(--text-mute);
+    transition: all 0.3s ease;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+.social-link:hover {
+    color: var(--cyber-cyan);
+    box-shadow: 0 0 12px rgba(0, 255, 224, 0.35);
+    transform: translateY(-2px);
+}
+
+/* Toast Notifications */
+.toast-container {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.toast {
+    background: rgba(11, 11, 16, 0.95);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(0, 255, 224, 0.3);
+    border-radius: 8px;
+    padding: 1rem 1.5rem;
+    color: var(--text-main);
+    box-shadow: 0 0 20px rgba(0, 255, 224, 0.2);
+    transform: translateX(100%);
+    opacity: 0;
+    transition: all 0.3s ease;
+    max-width: 300px;
+}
+
+.toast.show {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+.toast.error {
+    border-color: var(--hack-magenta);
+    box-shadow: 0 0 20px rgba(255, 0, 122, 0.2);
+}
+
+.toast.success {
+    border-color: var(--signal-green);
+    box-shadow: 0 0 20px rgba(108, 255, 87, 0.2);
+}
+
+.toast h4 {
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+
+.toast p {
+    font-size: 0.875rem;
+    color: var(--text-mute);
+    margin: 0;
+}
+
+/* Loading State */
+.loading-spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--bg-primary);
+    border-top: 2px solid var(--cyber-cyan);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .hero-content {
+        padding: 1rem;
+    }
+    
+    .countdown-grid {
+        gap: 0.5rem;
+    }
+    
+    .countdown-item {
+        padding: 0.75rem;
+    }
+    
+    .countdown-number {
+        font-size: 1.25rem;
+    }
+    
+    .email-signup {
+        padding: 1.5rem;
+    }
+    
+    .social-links {
+        gap: 0.75rem;
+    }
+    
+    .toast-container {
+        left: 1rem;
+        right: 1rem;
+    }
+    
+    .toast {
+        max-width: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-section {
+        padding: 1rem;
+    }
+    
+    .cli-container {
+        padding: 1rem;
+        margin: 1.5rem auto;
+    }
+    
+    .countdown-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.75rem;
+    }
+    
+    .email-signup {
+        padding: 1rem;
+    }
+    
+    .grid-bg {
+        background-size: 30px 30px;
+    }
+}
+    </style>
+</head>
+<body>
+    <!-- Background Effects -->
+    <div class="grid-bg"></div>
+    <div class="scan-lines"></div>
+    <div class="particles" id="particles"></div>
+
+    <!-- Main Content -->
+    <main class="hero-section">
+        <div class="hero-content">
+            <!-- Logo -->
+            <div class="hero-logo">
+                <h1 class="hero-title">hackr.gg</h1>
+            </div>
+
+            <!-- Terminal Intro -->
+            <div class="cli-container glass">
+                <div class="cli-prompt">root@hackr:~$</div>
+                <div class="cli-text typing" id="terminal-text"></div>
+            </div>
+
+            <!-- Countdown -->
+            <div class="countdown-container">
+                <h2 class="countdown-title">Launch Countdown</h2>
+                <div class="countdown-grid" id="countdown">
+                    <div class="countdown-item">
+                        <div class="countdown-number" id="days">00</div>
+                        <div class="countdown-label">Days</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-number" id="hours">00</div>
+                        <div class="countdown-label">Hours</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-number" id="minutes">00</div>
+                        <div class="countdown-label">Minutes</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-number" id="seconds">00</div>
+                        <div class="countdown-label">Seconds</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Description -->
+            <p class="hero-description">
+                Revolutionary cybersecurity and hacking tools. Join the collective and be the first to access 
+                cutting-edge penetration testing suites, vulnerability scanners, and ethical hacking frameworks.
+            </p>
+
+            <!-- Email Signup -->
+            <div class="email-signup-container">
+                <div class="email-signup glass" id="email-signup">
+                    <div class="signup-header">
+                        <h3>Join the Wait List</h3>
+                        <p>Be the first to access our revolutionary hacking tools</p>
+                    </div>
+                    
+                    <form class="signup-form" id="signup-form">
+                        <input 
+                            type="email" 
+                            placeholder="Enter your email address"
+                            class="email-input glass"
+                            id="email-input"
+                            required
+                        />
+                        <button type="submit" class="cyber-button" id="signup-button">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                                <polyline points="22,6 12,13 2,6"/>
+                            </svg>
+                            Get Early Access
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Success State -->
+                <div class="email-success glass glow-cyan" id="email-success" style="display: none;">
+                    <svg class="success-icon" width="48" height="48" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                        <polyline points="22,4 12,14.01 9,11.01"/>
+                    </svg>
+                    <h3>You're In! 🎉</h3>
+                    <p>Welcome to the hackr collective. We'll notify you when we go live.</p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+<script>
+    // DOM Elements
+const terminalText = document.getElementById('terminal-text');
+const countdownElements = {
+    days: document.getElementById('days'),
+    hours: document.getElementById('hours'),
+    minutes: document.getElementById('minutes'),
+    seconds: document.getElementById('seconds')
+};
+const emailForm = document.getElementById('signup-form');
+const emailInput = document.getElementById('email-input');
+const signupButton = document.getElementById('signup-button');
+const emailSignup = document.getElementById('email-signup');
+const emailSuccess = document.getElementById('email-success');
+const toastContainer = document.getElementById('toast-container');
+const particlesContainer = document.getElementById('particles');
+
+// Terminal typing effect
+const terminalMessages = [
+    'hackr.gg initializing...',
+    'Loading cybersecurity frameworks...',
+    'Establishing secure connections...',
+    'Ready for deployment.'
+];
+
+let currentMessageIndex = 0;
+let currentCharIndex = 0;
+
+function typeMessage() {
+    const currentMessage = terminalMessages[currentMessageIndex];
+    
+    if (currentCharIndex < currentMessage.length) {
+        terminalText.textContent = currentMessage.substring(0, currentCharIndex + 1);
+        currentCharIndex++;
+        setTimeout(typeMessage, 100);
+    } else {
+        setTimeout(() => {
+            currentMessageIndex = (currentMessageIndex + 1) % terminalMessages.length;
+            currentCharIndex = 0;
+            terminalText.textContent = '';
+            setTimeout(typeMessage, 500);
+        }, 2000);
+    }
+}
+
+// Countdown timer
+const targetDate = new Date();
+targetDate.setDate(targetDate.getDate() + 45); // 45 days from now
+
+function updateCountdown() {
+    const now = new Date().getTime();
+    const timeLeft = targetDate.getTime() - now;
+    
+    if (timeLeft > 0) {
+        const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+        
+        countdownElements.days.textContent = days.toString().padStart(2, '0');
+        countdownElements.hours.textContent = hours.toString().padStart(2, '0');
+        countdownElements.minutes.textContent = minutes.toString().padStart(2, '0');
+        countdownElements.seconds.textContent = seconds.toString().padStart(2, '0');
+    } else {
+        // Countdown finished
+        countdownElements.days.textContent = '00';
+        countdownElements.hours.textContent = '00';
+        countdownElements.minutes.textContent = '00';
+        countdownElements.seconds.textContent = '00';
+    }
+}
+
+// Particles animation
+function createParticle() {
+    const particle = document.createElement('div');
+    particle.className = 'particle';
+    
+    // Random position
+    particle.style.left = Math.random() * 100 + '%';
+    particle.style.top = Math.random() * 100 + '%';
+    
+    // Random animation delay
+    particle.style.animationDelay = Math.random() * 3 + 's';
+    
+    // Random opacity
+    particle.style.opacity = Math.random() * 0.6 + 0.2;
+    
+    particlesContainer.appendChild(particle);
+    
+    // Remove particle after animation
+    setTimeout(() => {
+        if (particle.parentNode) {
+            particle.parentNode.removeChild(particle);
+        }
+    }, 6000);
+}
+
+// Email validation
+function isValidEmail(email) {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRegex.test(email);
+}
+
+// Toast notifications
+function showToast(title, message, type = 'default') {
+    const toast = document.createElement('div');
+    toast.className = `toast ${type}`;
+    
+    toast.innerHTML = `
+        <h4>${title}</h4>
+        <p>${message}</p>
+    `;
+    
+    toastContainer.appendChild(toast);
+    
+    // Show toast
+    setTimeout(() => {
+        toast.classList.add('show');
+    }, 100);
+    
+    // Hide and remove toast
+    setTimeout(() => {
+        toast.classList.remove('show');
+        setTimeout(() => {
+            if (toast.parentNode) {
+                toast.parentNode.removeChild(toast);
+            }
+        }, 300);
+    }, 4000);
+}
+
+// Email form submission
+async function handleEmailSubmit(e) {
+    e.preventDefault();
+    
+    const email = emailInput.value.trim();
+    
+    if (!email) {
+        showToast('Invalid Email', 'Please enter an email address.', 'error');
+        return;
+    }
+    
+    if (!isValidEmail(email)) {
+        showToast('Invalid Email', 'Please enter a valid email address.', 'error');
+        return;
+    }
+    
+    // Show loading state
+    signupButton.disabled = true;
+    signupButton.innerHTML = `
+        <div class="loading-spinner"></div>
+        Joining...
+    `;
+    
+    // Simulate API call
+    try {
+        await new Promise(resolve => setTimeout(resolve, 1000));
+        
+        // Show success state
+        emailSignup.style.display = 'none';
+        emailSuccess.style.display = 'block';
+        
+        showToast('Welcome to the hackr collective! 🎯', 'You\'ll be the first to know when we launch.', 'success');
+        
+    } catch (error) {
+        showToast('Something went wrong', 'Please try again later.', 'error');
+        
+        // Reset button
+        signupButton.disabled = false;
+        signupButton.innerHTML = `
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                <polyline points="22,6 12,13 2,6"/>
+            </svg>
+            Get Early Access
+        `;
+    }
+}
+
+// Initialize
+function init() {
+    // Start terminal typing effect
+    setTimeout(typeMessage, 1000);
+    
+    // Start countdown
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+    
+    // Create particles periodically
+    setInterval(createParticle, 300);
+    
+    // Add event listeners
+    emailForm.addEventListener('submit', handleEmailSubmit);
+    
+    // Create initial particles
+    for (let i = 0; i < 20; i++) {
+        setTimeout(createParticle, i * 100);
+    }
+}
+
+// Start when DOM is loaded
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+} else {
+    init();
+}
+</script>
+</body>
+</html>

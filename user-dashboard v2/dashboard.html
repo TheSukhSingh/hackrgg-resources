@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Hunter's Terminal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="grid-bg"></div>
+    <div class="scan-lines"></div>
+    <div class="particles" id="particles"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar glass">
+        <div class="nav-container">
+            <div class="nav-brand" onclick="window.location.href='index.html'">
+                <div class="nav-logo glass">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="13,2 3,14 12,14 11,22 21,10 12,10 13,2"></polygon>
+                    </svg>
+                </div>
+                <span class="nav-title">Hunter's Terminal</span>
+            </div>
+
+            <div class="nav-menu">
+                <a href="tools.html" class="nav-link">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+                    </svg>
+                    <span>Tools</span>
+                </a>
+                <a href="dashboard.html" class="nav-link active">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="9" y1="9" x2="9" y2="15"></line>
+                        <line x1="15" y1="9" x2="15" y2="15"></line>
+                    </svg>
+                    <span>Dashboard</span>
+                </a>
+                <a href="account.html" class="nav-link">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                    <span>Account</span>
+                </a>
+                <a href="billing.html" class="nav-link">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+                        <line x1="1" y1="10" x2="23" y2="10"></line>
+                    </svg>
+                    <span>Billing</span>
+                </a>
+                <a href="help.html" class="nav-link">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                    </svg>
+                    <span>Help</span>
+                </a>
+                <button class="nav-link" onclick="logout()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                        <polyline points="16,17 21,12 16,7"></polyline>
+                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="container">
+            <!-- Welcome Strip -->
+            <div class="welcome-card glass card-hover">
+                <div class="welcome-content">
+                    <div class="welcome-text">
+                        <h1>Welcome back, Alex Chen</h1>
+                        <p>Last login: 2 hours ago from 192.168.1.*** • <a href="account.html#sessions" class="link">View sessions</a></p>
+                    </div>
+                    <div class="welcome-avatar">
+                        <div class="user-avatar glass">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Email Verification Banner (if needed) -->
+            <div class="alert alert-warning" id="emailVerificationBanner" style="display: none;">
+                <div class="alert-content">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                        <line x1="12" y1="9" x2="12" y2="13"></line>
+                        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                    </svg>
+                    <span>Please verify your email address to secure your account.</span>
+                    <a href="account.html#security" class="cyber-button">Verify Email</a>
+                </div>
+            </div>
+
+            <!-- Current Plan & Usage -->
+            <div class="plan-usage-card glass card-hover">
+                <div class="plan-header">
+                    <div class="plan-info">
+                        <h2>Pro Plan</h2>
+                        <p>Renews on March 15, 2025</p>
+                        <span class="status-badge active">ACTIVE</span>
+                    </div>
+                    <div class="plan-actions">
+                        <a href="billing.html#change-plan" class="glass-button">Upgrade</a>
+                        <a href="billing.html#portal" class="glass-button">Manage Billing</a>
+                    </div>
+                </div>
+
+                <div class="usage-meters">
+                    <div class="usage-item">
+                        <div class="usage-header">
+                            <span class="usage-label">Tool Runs (Today)</span>
+                            <span class="usage-value">47 / 100</span>
+                        </div>
+                        <div class="usage-bar">
+                            <div class="usage-progress" style="width: 47%"></div>
+                        </div>
+                    </div>
+
+                    <div class="usage-item">
+                        <div class="usage-header">
+                            <span class="usage-label">Monthly Quota</span>
+                            <span class="usage-value">847 / 1,000</span>
+                        </div>
+                        <div class="usage-bar">
+                            <div class="usage-progress" style="width: 84.7%"></div>
+                        </div>
+                    </div>
+
+                    <div class="usage-item">
+                        <div class="usage-header">
+                            <span class="usage-label">Storage Used</span>
+                            <span class="usage-value">2.3 GB / 10 GB</span>
+                        </div>
+                        <div class="usage-bar">
+                            <div class="usage-progress" style="width: 23%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="quick-actions-card glass card-hover">
+                <h3>Quick Actions</h3>
+                <div class="quick-actions-grid">
+                    <a href="tools.html" class="action-button glass card-hover">
+                        <div class="action-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polygon points="13,2 3,14 12,14 11,22 21,10 12,10 13,2"></polygon>
+                            </svg>
+                        </div>
+                        <div class="action-content">
+                            <h4>Start New Scan</h4>
+                            <p>Launch reconnaissance tools</p>
+                        </div>
+                    </a>
+
+                    <a href="sessions.html" class="action-button glass card-hover">
+                        <div class="action-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                                <polyline points="3.27,6.96 12,12.01 20.73,6.96"></polyline>
+                                <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                            </svg>
+                        </div>
+                        <div class="action-content">
+                            <h4>Create Session</h4>
+                            <p>Build tool chains</p>
+                        </div>
+                    </a>
+
+                    <a href="sessions.html#last" class="action-button glass card-hover">
+                        <div class="action-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="9,11 12,14 22,4"></polyline>
+                                <path d="M21,12v7a2,2,0,0,1-2,2H5a2,2,0,0,1-2-2V5A2,2,0,0,1,5,3H16"></path>
+                            </svg>
+                        </div>
+                        <div class="action-content">
+                            <h4>Resume Last Session</h4>
+                            <p>Continue where you left off</p>
+                        </div>
+                    </a>
+
+                    <a href="help.html" class="action-button glass card-hover">
+                        <div class="action-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14,2 14,8 20,8"></polyline>
+                                <line x1="16" y1="13" x2="8" y2="13"></line>
+                                <line x1="16" y1="17" x2="8" y2="17"></line>
+                                <polyline points="10,9 9,9 8,9"></polyline>
+                            </svg>
+                        </div>
+                        <div class="action-content">
+                            <h4>Open Docs</h4>
+                            <p>Learn and get started</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="recent-activity-card glass card-hover">
+                <div class="section-header">
+                    <h3>Recent Activity</h3>
+                    <a href="history.html" class="link">View all</a>
+                </div>
+
+                <div class="activity-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Timestamp</th>
+                                <th>Activity</th>
+                                <th>Target/Project</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>2 hours ago</td>
+                                <td>
+                                    <div class="activity-info">
+                                        <span class="tool-badge subfinder">Subfinder</span>
+                                        <span>scan</span>
+                                    </div>
+                                </td>
+                                <td>example.com</td>
+                                <td><span class="status-badge completed">Completed</span></td>
+                                <td>
+                                    <a href="history.html#SC-2847" class="action-btn view">View details</a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>4 hours ago</td>
+                                <td>
+                                    <div class="activity-info">
+                                        <span class="tool-badge naabu">Naabu</span>
+                                        <span>scan</span>
+                                    </div>
+                                </td>
+                                <td>target.example.com</td>
+                                <td><span class="status-badge completed">Completed</span></td>
+                                <td>
+                                    <a href="history.html#SC-2846" class="action-btn view">View details</a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>6 hours ago</td>
+                                <td>
+                                    <div class="activity-info">
+                                        <span class="tool-badge httpx">Httpx</span>
+                                        <span>scan</span>
+                                    </div>
+                                </td>
+                                <td>api.example.com</td>
+                                <td><span class="status-badge failed">Failed</span></td>
+                                <td>
+                                    <a href="history.html#SC-2845" class="action-btn view">View details</a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="empty-state" id="activityEmptyState" style="display: none;">
+                    <div class="empty-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+                            <line x1="9" y1="9" x2="9.01" y2="9"></line>
+                            <line x1="15" y1="9" x2="15.01" y2="9"></line>
+                        </svg>
+                    </div>
+                    <h4>No activity yet</h4>
+                    <p>Start a scan to see your activity here</p>
+                    <a href="tools.html" class="cyber-button">Start Scanning</a>
+                </div>
+            </div>
+
+            <!-- Saved Sessions & Presets -->
+            <div class="sessions-presets-card glass card-hover">
+                <div class="section-header">
+                    <h3>Saved Sessions & Presets</h3>
+                    <a href="sessions.html" class="link">View all</a>
+                </div>
+
+                <div class="sessions-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Tools Chained</th>
+                                <th>Last Used</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="session-name">
+                                        <strong>Full Recon Chain</strong>
+                                        <span class="session-desc">Complete subdomain discovery</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="tool-chain">
+                                        <span class="tool-icon subfinder" title="Subfinder"></span>
+                                        <span class="chain-arrow">→</span>
+                                        <span class="tool-icon httpx" title="Httpx"></span>
+                                        <span class="chain-arrow">→</span>
+                                        <span class="tool-icon naabu" title="Naabu"></span>
+                                    </div>
+                                </td>
+                                <td>2 days ago</td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <a href="sessions.html#preset-1" class="action-btn primary">Open</a>
+                                        <button class="action-btn" onclick="duplicatePreset('preset-1')">Duplicate</button>
+                                        <button class="action-btn delete" onclick="deletePreset('preset-1')">Delete</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="session-name">
+                                        <strong>Quick Port Scan</strong>
+                                        <span class="session-desc">Fast port enumeration</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="tool-chain">
+                                        <span class="tool-icon naabu" title="Naabu"></span>
+                                    </div>
+                                </td>
+                                <td>1 week ago</td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <a href="sessions.html#preset-2" class="action-btn primary">Open</a>
+                                        <button class="action-btn" onclick="duplicatePreset('preset-2')">Duplicate</button>
+                                        <button class="action-btn delete" onclick="deletePreset('preset-2')">Delete</button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="empty-state" id="presetsEmptyState" style="display: none;">
+                    <div class="empty-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                            <polyline points="3.27,6.96 12,12.01 20.73,6.96"></polyline>
+                            <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                        </svg>
+                    </div>
+                    <h4>No presets yet</h4>
+                    <p>Create your first preset to save time on recurring scans</p>
+                    <a href="sessions.html" class="cyber-button">Create First Preset</a>
+                </div>
+            </div>
+
+            <!-- Security Health -->
+            <div class="security-health-card glass card-hover">
+                <h3>Security Health</h3>
+                <div class="security-checks">
+                    <div class="security-check">
+                        <div class="check-info">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="check-icon verified">
+                                <polyline points="20,6 9,17 4,12"></polyline>
+                            </svg>
+                            <span>Email verified</span>
+                        </div>
+                        <span class="check-status verified">Verified</span>
+                    </div>
+
+                    <div class="security-check">
+                        <div class="check-info">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="check-icon verified">
+                                <polyline points="20,6 9,17 4,12"></polyline>
+                            </svg>
+                            <span>2FA enabled</span>
+                        </div>
+                        <span class="check-status verified">Enabled</span>
+                    </div>
+
+                    <div class="security-check">
+                        <div class="check-info">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="check-icon warning">
+                                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                                <line x1="12" y1="9" x2="12" y2="13"></line>
+                                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                            </svg>
+                            <span>Password last changed</span>
+                        </div>
+                        <div class="check-action">
+                            <span class="check-status warning">90 days ago</span>
+                            <a href="account.html#security" class="link">Change</a>
+                        </div>
+                    </div>
+
+                    <div class="security-check">
+                        <div class="check-info">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="check-icon info">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="12" y1="16" x2="12" y2="12"></line>
+                                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                            </svg>
+                            <span>Active sessions</span>
+                        </div>
+                        <div class="check-action">
+                            <span class="check-status info">3 sessions</span>
+                            <a href="account.html#sessions" class="link">Manage</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Announcements -->
+            <div class="announcements-card glass card-hover">
+                <h3>Latest Announcements</h3>
+                <div class="announcements-list">
+                    <div class="announcement-item">
+                        <div class="announcement-content">
+                            <h4>New Tool: Katana Web Crawler</h4>
+                            <p>Advanced web crawling capabilities now available in your toolkit</p>
+                        </div>
+                        <a href="help.html#article-katana-release" class="link">Read more</a>
+                    </div>
+
+                    <div class="announcement-item">
+                        <div class="announcement-content">
+                            <h4>Enhanced Security Features</h4>
+                            <p>New 2FA options and session management improvements</p>
+                        </div>
+                        <a href="help.html#article-security-update" class="link">Read more</a>
+                    </div>
+
+                    <div class="announcement-item">
+                        <div class="announcement-content">
+                            <h4>API Rate Limit Increases</h4>
+                            <p>Pro users now get 50% more API calls per month</p>
+                        </div>
+                        <a href="help.html#article-api-limits" class="link">Read more</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <div class="toast-content">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20,6 9,17 4,12"></polyline>
+            </svg>
+            <span id="toastMessage">Action completed successfully</span>
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>

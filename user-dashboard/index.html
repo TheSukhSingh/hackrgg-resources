@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Hunter's Terminal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="user-dashboard.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="grid-bg"></div>
+    <div class="scan-lines"></div>
+    <div class="particles" id="particles"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar glass">
+        <div class="nav-container">
+            <div class="nav-brand" onclick="window.location.href='index.html'">
+                <div class="nav-logo glass">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="13,2 3,14 12,14 11,22 21,10 12,10 13,2"></polygon>
+                    </svg>
+                </div>
+                <span class="nav-title">Hunter's Terminal</span>
+            </div>
+
+            <div class="nav-menu">
+                <a href="tools.html" class="nav-link">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+                    </svg>
+                    <span>Tools</span>
+                </a>
+                <a href="user-dashboard.html" class="nav-link active">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="9" y1="9" x2="9" y2="15"></line>
+                        <line x1="15" y1="9" x2="15" y2="15"></line>
+                    </svg>
+                    <span>Dashboard</span>
+                </a>
+                <button class="nav-link" onclick="logout()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                        <polyline points="16,17 21,12 16,7"></polyline>
+                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Dashboard -->
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="dashboard-sidebar glass">
+            <div class="sidebar-header">
+                <div class="user-profile">
+                    <div class="user-avatar glass">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </div>
+                    <div class="user-info">
+                        <h3>Alex Chen</h3>
+                        <p>Pro Plan</p>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="#" class="nav-tab active" data-tab="overview">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="9" y1="9" x2="9" y2="15"></line>
+                            <line x1="15" y1="9" x2="15" y2="15"></line>
+                        </svg>
+                        Overview
+                    </a></li>
+                    <li><a href="#" class="nav-tab" data-tab="scans">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="13,2 3,14 12,14 11,22 21,10 12,10 13,2"></polygon>
+                        </svg>
+                        Scans
+                    </a></li>
+                    <li><a href="#" class="nav-tab" data-tab="analytics">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="18" y1="20" x2="18" y2="10"></line>
+                            <line x1="12" y1="20" x2="12" y2="4"></line>
+                            <line x1="6" y1="20" x2="6" y2="14"></line>
+                        </svg>
+                        Analytics
+                    </a></li>
+                    <li><a href="#" class="nav-tab" data-tab="billing">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+                            <line x1="1" y1="10" x2="23" y2="10"></line>
+                        </svg>
+                        Billing
+                    </a></li>
+                    <li><a href="#" class="nav-tab" data-tab="profile">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                        Profile
+                    </a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <!-- Main Content -->
+        <div class="dashboard-main">
+            <!-- Overview Tab -->
+            <div class="tab-content active" id="overview">
+                <div class="tab-header">
+                    <h1>Dashboard Overview</h1>
+                    <div class="time-filters">
+                        <button class="time-filter active" data-period="7d">7D</button>
+                        <button class="time-filter" data-period="30d">30D</button>
+                        <button class="time-filter" data-period="90d">90D</button>
+                        <button class="time-filter" data-period="all">All</button>
+                    </div>
+                </div>
+
+                <!-- Plan & Quota Card -->
+                <div class="plan-card glass card-hover">
+                    <div class="plan-header">
+                        <div class="plan-info">
+                            <h3>Pro Plan</h3>
+                            <p>Advanced reconnaissance tools</p>
+                        </div>
+                        <div class="plan-badge">ACTIVE</div>
+                    </div>
+                    <div class="quota-info">
+                        <div class="quota-stats">
+                            <span class="quota-used">847</span>
+                            <span class="quota-total">/ 1,000 scans</span>
+                        </div>
+                        <div class="quota-bar">
+                            <div class="quota-progress" style="width: 84.7%"></div>
+                        </div>
+                        <div class="quota-details">
+                            <span>Resets on March 15, 2025</span>
+                            <span class="quota-remaining">153 remaining</span>
+                        </div>
+                    </div>
+                    <button class="upgrade-btn cyber-button">Upgrade Plan</button>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="stats-grid">
+                    <div class="stat-card glass card-hover">
+                        <div class="stat-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polygon points="13,2 3,14 12,14 11,22 21,10 12,10 13,2"></polygon>
+                            </svg>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalScans">847</h3>
+                            <p>Total Scans</p>
+                            <span class="stat-change positive">+12.5%</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card glass card-hover">
+                        <div class="stat-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="22,12 18,12 15,21 9,3 6,12 2,12"></polyline>
+                            </svg>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="successRate">97.3%</h3>
+                            <p>Success Rate</p>
+                            <span class="stat-change positive">+2.1%</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card glass card-hover">
+                        <div class="stat-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12,6 12,12 16,14"></polyline>
+                            </svg>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="avgDuration">2.4s</h3>
+                            <p>Avg Duration</p>
+                            <span class="stat-change negative">-0.3s</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card glass card-hover">
+                        <div class="stat-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="15" y1="9" x2="9" y2="15"></line>
+                                <line x1="9" y1="9" x2="15" y2="15"></line>
+                            </svg>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="failures">23</h3>
+                            <p>Failures</p>
+                            <span class="stat-change positive">-5</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Scans -->
+                <div class="recent-scans glass">
+                    <div class="section-header">
+                        <h3>Recent Scans</h3>
+                        <a href="#" class="view-all-link" onclick="switchTab('scans')">View All</a>
+                    </div>
+                    <div class="scans-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Tool</th>
+                                    <th>Target</th>
+                                    <th>Started</th>
+                                    <th>Status</th>
+                                    <th>Duration</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentScansTable">
+                                <tr>
+                                    <td><span class="tool-badge subfinder">Subfinder</span></td>
+                                    <td>example.com</td>
+                                    <td>2 hours ago</td>
+                                    <td><span class="status-badge completed">Completed</span></td>
+                                    <td>2.1s</td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="action-btn view">View</button>
+                                            <button class="action-btn download">Download</button>
+                                            <button class="action-btn rerun">Re-run</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><span class="tool-badge naabu">Naabu</span></td>
+                                    <td>target.example.com</td>
+                                    <td>4 hours ago</td>
+                                    <td><span class="status-badge completed">Completed</span></td>
+                                    <td>15.3s</td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="action-btn view">View</button>
+                                            <button class="action-btn download">Download</button>
+                                            <button class="action-btn rerun">Re-run</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><span class="tool-badge httpx">Httpx</span></td>
+                                    <td>api.example.com</td>
+                                    <td>6 hours ago</td>
+                                    <td><span class="status-badge failed">Failed</span></td>
+                                    <td>0.8s</td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="action-btn view">View</button>
+                                            <button class="action-btn rerun">Re-run</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scans Tab -->
+            <div class="tab-content" id="scans">
+                <div class="tab-header">
+                    <h1>Scan History</h1>
+                    <div class="scan-filters">
+                        <input type="text" class="search-input glass" placeholder="Search by target or ID..." id="scanSearch">
+                        <select class="filter-select glass" id="statusFilter">
+                            <option value="">All Status</option>
+                            <option value="completed">Completed</option>
+                            <option value="running">Running</option>
+                            <option value="failed">Failed</option>
+                            <option value="queued">Queued</option>
+                        </select>
+                        <select class="filter-select glass" id="toolFilter">
+                            <option value="">All Tools</option>
+                            <option value="subfinder">Subfinder</option>
+                            <option value="naabu">Naabu</option>
+                            <option value="httpx">Httpx</option>
+                            <option value="katana">Katana</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="scans-list glass">
+                    <div class="scans-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Tool</th>
+                                    <th>Target</th>
+                                    <th>Started</th>
+                                    <th>Duration</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="scansTable">
+                                <tr>
+                                    <td>#SC-2847</td>
+                                    <td><span class="tool-badge subfinder">Subfinder</span></td>
+                                    <td>example.com</td>
+                                    <td>2025-01-15 14:30</td>
+                                    <td>2.1s</td>
+                                    <td><span class="status-badge completed">Completed</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="action-btn view" onclick="viewScanDetail('SC-2847')">View</button>
+                                            <button class="action-btn download">Download</button>
+                                            <button class="action-btn rerun">Re-run</button>
+                                            <button class="action-btn delete">Delete</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>#SC-2846</td>
+                                    <td><span class="tool-badge naabu">Naabu</span></td>
+                                    <td>target.example.com</td>
+                                    <td>2025-01-15 12:15</td>
+                                    <td>15.3s</td>
+                                    <td><span class="status-badge completed">Completed</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="action-btn view" onclick="viewScanDetail('SC-2846')">View</button>
+                                            <button class="action-btn download">Download</button>
+                                            <button class="action-btn rerun">Re-run</button>
+                                            <button class="action-btn delete">Delete</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>#SC-2845</td>
+                                    <td><span class="tool-badge httpx">Httpx</span></td>
+                                    <td>api.example.com</td>
+                                    <td>2025-01-15 10:45</td>
+                                    <td>0.8s</td>
+                                    <td><span class="status-badge failed">Failed</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="action-btn view" onclick="viewScanDetail('SC-2845')">View</button>
+                                            <button class="action-btn rerun">Re-run</button>
+                                            <button class="action-btn delete">Delete</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>#SC-2844</td>
+                                    <td><span class="tool-badge running">Katana</span></td>
+                                    <td>webapp.example.com</td>
+                                    <td>2025-01-15 09:20</td>
+                                    <td>45.2s</td>
+                                    <td><span class="status-badge running">Running</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="action-btn view" onclick="viewScanDetail('SC-2844')">View</button>
+                                            <button class="action-btn cancel">Cancel</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="pagination">
+                        <button class="pagination-btn" disabled>Previous</button>
+                        <span class="pagination-info">Page 1 of 42</span>
+                        <button class="pagination-btn">Next</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analytics Tab -->
+            <div class="tab-content" id="analytics">
+                <div class="tab-header">
+                    <h1>Usage & Analytics</h1>
+                    <div class="analytics-filters">
+                        <select class="filter-select glass" id="analyticsRange">
+                            <option value="30d">Last 30 Days</option>
+                            <option value="90d">Last 90 Days</option>
+                            <option value="1y">Last Year</option>
+                        </select>
+                        <button class="export-btn cyber-button">Export CSV</button>
+                    </div>
+                </div>
+
+                <div class="analytics-grid">
+                    <!-- Scans Over Time Chart -->
+                    <div class="chart-card glass">
+                        <div class="chart-header">
+                            <h3>Scans Over Time</h3>
+                            <div class="chart-legend">
+                                <div class="legend-item">
+                                    <div class="legend-color" style="background: var(--cyber-cyan)"></div>
+                                    <span>Current Period</span>
+                                </div>
+                                <div class="legend-item">
+                                    <div class="legend-color" style="background: var(--plasma-violet)"></div>
+                                    <span>Previous Period</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="scansTimeChart" width="400" height="200"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Scans by Tool Chart -->
+                    <div class="chart-card glass">
+                        <div class="chart-header">
+                            <h3>Scans by Tool</h3>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="toolsChart" width="400" height="200"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Success vs Failure Chart -->
+                    <div class="chart-card glass">
+                        <div class="chart-header">
+                            <h3>Success vs Failure Rate</h3>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="successChart" width="400" height="200"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Quota Usage -->
+                    <div class="quota-card glass">
+                        <div class="quota-header">
+                            <h3>Quota Usage</h3>
+                            <span class="quota-period">This Month</span>
+                        </div>
+                        <div class="quota-stats">
+                            <div class="quota-item">
+                                <span class="quota-label">Used</span>
+                                <span class="quota-value">847 / 1,000</span>
+                            </div>
+                            <div class="quota-item">
+                                <span class="quota-label">Remaining</span>
+                                <span class="quota-value">153</span>
+                            </div>
+                            <div class="quota-item">
+                                <span class="quota-label">Projected Exhaustion</span>
+                                <span class="quota-value">March 8, 2025</span>
+                            </div>
+                        </div>
+                        <div class="quota-bar">
+                            <div class="quota-progress" style="width: 84.7%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Billing Tab -->
+            <div class="tab-content" id="billing">
+                <div class="tab-header">
+                    <h1>Subscription & Billing</h1>
+                </div>
+
+                <!-- Current Plan -->
+                <div class="billing-plan glass">
+                    <div class="plan-header">
+                        <div class="plan-info">
+                            <h3>Pro Plan</h3>
+                            <p class="plan-price">$29/month</p>
+                            <p class="plan-status">Active • Renews March 15, 2025</p>
+                        </div>
+                        <div class="plan-actions">
+                            <button class="cyber-button">Upgrade to Enterprise</button>
+                            <button class="glass-button">Manage Billing</button>
+                        </div>
+                    </div>
+                    <div class="plan-features">
+                        <div class="feature-item">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20,6 9,17 4,12"></polyline>
+                            </svg>
+                            <span>1,000 scans per month</span>
+                        </div>
+                        <div class="feature-item">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20,6 9,17 4,12"></polyline>
+                            </svg>
+                            <span>All reconnaissance tools</span>
+                        </div>
+                        <div class="feature-item">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20,6 9,17 4,12"></polyline>
+                            </svg>
+                            <span>90-day scan history</span>
+                        </div>
+                        <div class="feature-item">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20,6 9,17 4,12"></polyline>
+                            </svg>
+                            <span>Priority support</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Billing History -->
+                <div class="billing-history glass">
+                    <div class="section-header">
+                        <h3>Billing History</h3>
+                        <button class="glass-button">Download All</button>
+                    </div>
+                    <div class="billing-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Description</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th>Invoice</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Jan 15, 2025</td>
+                                    <td>Pro Plan - Monthly</td>
+                                    <td>$29.00</td>
+                                    <td><span class="status-badge completed">Paid</span></td>
+                                    <td><button class="action-btn view">Download PDF</button></td>
+                                </tr>
+                                <tr>
+                                    <td>Dec 15, 2024</td>
+                                    <td>Pro Plan - Monthly</td>
+                                    <td>$29.00</td>
+                                    <td><span class="status-badge completed">Paid</span></td>
+                                    <td><button class="action-btn view">Download PDF</button></td>
+                                </tr>
+                                <tr>
+                                    <td>Nov 15, 2024</td>
+                                    <td>Pro Plan - Monthly</td>
+                                    <td>$29.00</td>
+                                    <td><span class="status-badge completed">Paid</span></td>
+                                    <td><button class="action-btn view">Download PDF</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Plan Comparison -->
+                <div class="plan-comparison">
+                    <h3>Available Plans</h3>
+                    <div class="plans-grid">
+                        <div class="plan-card glass">
+                            <div class="plan-header">
+                                <h4>Free</h4>
+                                <div class="plan-price">$0<span>/month</span></div>
+                            </div>
+                            <ul class="plan-features">
+                                <li>50 scans per month</li>
+                                <li>Basic tools</li>
+                                <li>7-day history</li>
+                                <li>Community support</li>
+                            </ul>
+                            <button class="glass-button" disabled>Current Plan</button>
+                        </div>
+
+                        <div class="plan-card glass featured">
+                            <div class="plan-badge">CURRENT</div>
+                            <div class="plan-header">
+                                <h4>Pro</h4>
+                                <div class="plan-price">$29<span>/month</span></div>
+                            </div>
+                            <ul class="plan-features">
+                                <li>1,000 scans per month</li>
+                                <li>All tools</li>
+                                <li>90-day history</li>
+                                <li>Priority support</li>
+                            </ul>
+                            <button class="cyber-button" disabled>Current Plan</button>
+                        </div>
+
+                        <div class="plan-card glass">
+                            <div class="plan-header">
+                                <h4>Enterprise</h4>
+                                <div class="plan-price">$99<span>/month</span></div>
+                            </div>
+                            <ul class="plan-features">
+                                <li>Unlimited scans</li>
+                                <li>All tools + API</li>
+                                <li>Unlimited history</li>
+                                <li>24/7 support</li>
+                            </ul>
+                            <button class="cyber-button">Upgrade</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Tab -->
+            <div class="tab-content" id="profile">
+                <div class="tab-header">
+                    <h1>Profile & Security</h1>
+                </div>
+
+                <div class="profile-grid">
+                    <!-- Profile Information -->
+                    <div class="profile-card glass">
+                        <div class="section-header">
+                            <h3>Profile Information</h3>
+                            <button class="glass-button" onclick="editProfile()">Edit Profile</button>
+                        </div>
+                        <div class="profile-form">
+                            <div class="form-group">
+                                <label>Full Name</label>
+                                <input type="text" class="form-input glass" value="Alex Chen" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>Username</label>
+                                <input type="text" class="form-input glass" value="alexchen" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" class="form-input glass" value="alex@example.com" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>Timezone</label>
+                                <select class="form-input glass" disabled>
+                                    <option>UTC-8 (Pacific Time)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Security Settings -->
+                    <div class="security-card glass">
+                        <div class="section-header">
+                            <h3>Security Settings</h3>
+                        </div>
+                        <div class="security-options">
+                            <div class="security-item">
+                                <div class="security-info">
+                                    <h4>Password</h4>
+                                    <p>Last changed 30 days ago</p>
+                                </div>
+                                <button class="glass-button" onclick="changePassword()">Change</button>
+                            </div>
+                            <div class="security-item">
+                                <div class="security-info">
+                                    <h4>Two-Factor Authentication</h4>
+                                    <p>Enabled with authenticator app</p>
+                                </div>
+                                <button class="glass-button" onclick="manage2FA()">Manage</button>
+                            </div>
+                            <div class="security-item">
+                                <div class="security-info">
+                                    <h4>Active Sessions</h4>
+                                    <p>3 active sessions</p>
+                                </div>
+                                <button class="glass-button" onclick="manageSessions()">View All</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Logins -->
+                    <div class="logins-card glass">
+                        <div class="section-header">
+                            <h3>Recent Logins</h3>
+                        </div>
+                        <div class="logins-list">
+                            <div class="login-item">
+                                <div class="login-info">
+                                    <div class="login-location">San Francisco, CA</div>
+                                    <div class="login-details">Chrome on macOS • 192.168.1.100</div>
+                                </div>
+                                <div class="login-time">2 hours ago</div>
+                            </div>
+                            <div class="login-item">
+                                <div class="login-info">
+                                    <div class="login-location">San Francisco, CA</div>
+                                    <div class="login-details">Firefox on macOS • 192.168.1.100</div>
+                                </div>
+                                <div class="login-time">1 day ago</div>
+                            </div>
+                            <div class="login-item">
+                                <div class="login-info">
+                                    <div class="login-location">New York, NY</div>
+                                    <div class="login-details">Chrome on Windows • 203.0.113.45</div>
+                                </div>
+                                <div class="login-time">3 days ago</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scan Detail Modal -->
+    <div class="modal" id="scanDetailModal">
+        <div class="modal-backdrop" onclick="closeScanDetail()"></div>
+        <div class="modal-content glass">
+            <div class="modal-header">
+                <h2 id="scanDetailTitle">Scan Details</h2>
+                <button class="modal-close" onclick="closeScanDetail()">×</button>
+            </div>
+            <div class="modal-body" id="scanDetailBody">
+                <!-- Scan details will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="user-dashboard.js"></script>
+</body>
+</html>

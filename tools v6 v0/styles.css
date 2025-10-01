@@ -1,0 +1,485 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --background: #0a0a0a;
+  --foreground: #fafafa;
+  --card: #111111;
+  --card-foreground: #fafafa;
+  --popover: #111111;
+  --popover-foreground: #fafafa;
+  --primary: #fafafa;
+  --primary-foreground: #0a0a0a;
+  --secondary: #262626;
+  --secondary-foreground: #fafafa;
+  --muted: #262626;
+  --muted-foreground: #a1a1aa;
+  --accent: #262626;
+  --accent-foreground: #fafafa;
+  --destructive: #dc2626;
+  --destructive-foreground: #fafafa;
+  --border: #262626;
+  --input: #262626;
+  --ring: #d4d4d8;
+  --success: #16a34a;
+  --warning: #f59e0b;
+  --info: #3b82f6;
+  --radius: 0.5rem;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", sans-serif;
+  background-color: var(--background);
+  color: var(--foreground);
+  height: 100vh;
+  overflow: hidden;
+}
+
+.app-container {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* Tools Panel */
+.tools-panel {
+  width: 280px;
+  background-color: var(--card);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.tools-header {
+  padding: 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.tools-header h2 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.tools-header p {
+  font-size: 14px;
+  color: var(--muted-foreground);
+}
+
+.tools-list {
+  padding: 20px;
+  flex: 1;
+}
+
+.tool-item {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  margin-bottom: 8px;
+  background-color: var(--secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: grab;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.tool-item:hover {
+  background-color: var(--accent);
+  border-color: var(--ring);
+}
+
+.tool-item:active {
+  cursor: grabbing;
+}
+
+.tool-icon {
+  width: 20px;
+  height: 20px;
+  background-color: var(--info);
+  border-radius: 4px;
+  margin-right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: white;
+}
+
+.tool-name {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Canvas Panel */
+.canvas-panel {
+  flex: 1;
+  background-color: var(--background);
+  position: relative;
+  overflow: hidden;
+}
+
+.canvas-header {
+  height: 60px;
+  background-color: var(--card);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+}
+
+.canvas-title {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.canvas-controls {
+  display: flex;
+  gap: 12px;
+}
+
+.btn {
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  background-color: var(--secondary);
+  color: var(--foreground);
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.btn:hover {
+  background-color: var(--accent);
+  border-color: var(--ring);
+}
+
+.btn.primary {
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  border-color: var(--primary);
+}
+
+.btn.primary:hover {
+  opacity: 0.9;
+}
+
+.canvas-area {
+  height: calc(100vh - 60px);
+  position: relative;
+  background-image: radial-gradient(circle, var(--border) 1px, transparent 1px);
+  background-size: 20px 20px;
+  overflow: auto;
+}
+
+.canvas-node {
+  position: absolute;
+  width: 200px;
+  min-height: 80px;
+  background-color: var(--card);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  cursor: move;
+  user-select: none;
+  transition: all 0.2s ease;
+}
+
+.canvas-node:hover {
+  border-color: var(--ring);
+}
+
+.canvas-node.selected {
+  border-color: var(--info);
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+}
+
+.canvas-node.error {
+  border-color: var(--destructive);
+  box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.2);
+}
+
+.node-header {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.node-title {
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.node-config {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 0.2s ease;
+}
+
+.node-config:hover {
+  opacity: 1;
+}
+
+.node-body {
+  padding: 12px 16px;
+  font-size: 12px;
+  color: var(--muted-foreground);
+}
+
+.connection-point {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background-color: var(--info);
+  border: 2px solid var(--card);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.connection-point.input {
+  left: -6px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.connection-point.output {
+  right: -6px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.connection-point:hover {
+  background-color: var(--success);
+  transform: translateY(-50%) scale(1.2);
+}
+
+.connection-line {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.connection-line path {
+  stroke: var(--info);
+  stroke-width: 2;
+  fill: none;
+}
+
+/* Output Panel */
+.output-panel {
+  width: 320px;
+  background-color: var(--card);
+  border-left: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+}
+
+.output-header {
+  padding: 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.output-header h2 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.output-content {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.output-section {
+  margin-bottom: 24px;
+}
+
+.output-section h3 {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: var(--muted-foreground);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.output-item {
+  padding: 12px;
+  background-color: var(--secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-family: "Monaco", "Menlo", monospace;
+}
+
+.status-indicator {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 8px;
+}
+
+.status-indicator.success {
+  background-color: var(--success);
+}
+
+.status-indicator.error {
+  background-color: var(--destructive);
+}
+
+.status-indicator.warning {
+  background-color: var(--warning);
+}
+
+.status-indicator.idle {
+  background-color: var(--muted-foreground);
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  width: 500px;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.modal-header {
+  padding: 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.modal-title {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  font-size: 20px;
+  padding: 4px;
+}
+
+.modal-body {
+  padding: 20px;
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+.form-input {
+  width: 100%;
+  padding: 8px 12px;
+  background-color: var(--input);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--foreground);
+  font-size: 14px;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--ring);
+  box-shadow: 0 0 0 2px rgba(212, 212, 216, 0.2);
+}
+
+.warning-banner {
+  background-color: rgba(245, 158, 11, 0.1);
+  border: 1px solid var(--warning);
+  border-radius: var(--radius);
+  padding: 12px;
+  margin: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--warning);
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Drag and drop styles */
+.canvas-area.drag-over {
+  background-color: rgba(59, 130, 246, 0.05);
+}
+
+.tool-item.dragging {
+  opacity: 0.5;
+}
+
+.canvas-node.dragging {
+  opacity: 0.8;
+  z-index: 100;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .tools-panel {
+    width: 240px;
+  }
+
+  .output-panel {
+    width: 280px;
+  }
+}
+
+@media (max-width: 900px) {
+  .tools-panel {
+    width: 200px;
+  }
+
+  .output-panel {
+    width: 240px;
+  }
+
+  .canvas-node {
+    width: 160px;
+  }
+}

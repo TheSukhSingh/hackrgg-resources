@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workflow Editor</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Tools Panel -->
+        <div class="tools-panel">
+            <div class="tools-header">
+                <h2>Tools</h2>
+                <p>Drag tools to the canvas to build your workflow</p>
+            </div>
+            <div class="tools-list" id="toolsList">
+                <!-- Tools will be populated by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Canvas Panel -->
+        <div class="canvas-panel">
+            <div class="canvas-header">
+                <h1 class="canvas-title">Workflow Canvas</h1>
+                <div class="canvas-controls">
+                    <button class="btn" id="saveBtn">Save Preset</button>
+                    <button class="btn" id="loadBtn">Load Preset</button>
+                    <button class="btn" id="sessionsBtn">Sessions</button>
+                    <button class="btn" id="globalConfigBtn">Global Config</button>
+                    <button class="btn primary" id="runBtn">Run Workflow</button>
+                </div>
+            </div>
+            <div class="warning-banner hidden" id="warningBanner">
+                <span class="status-indicator warning"></span>
+                <span id="warningText">Warning message will appear here</span>
+            </div>
+            <div class="canvas-area" id="canvasArea">
+                <svg id="connectionsSvg" class="connection-line" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1;">
+                </svg>
+            </div>
+        </div>
+
+        <!-- Output Panel -->
+        <div class="output-panel">
+            <div class="output-header">
+                <h2>Output</h2>
+                <p>Workflow execution results</p>
+            </div>
+            <div class="output-content">
+                <div class="output-section">
+                    <h3>Status</h3>
+                    <div class="output-item">
+                        <span class="status-indicator idle"></span>
+                        Ready to run workflow
+                    </div>
+                </div>
+                <div class="output-section">
+                    <h3>Results</h3>
+                    <div id="outputResults">
+                        <div class="output-item">No results yet. Run your workflow to see output.</div>
+                    </div>
+                </div>
+                <div class="output-section">
+                    <h3>Logs</h3>
+                    <div id="outputLogs">
+                        <div class="output-item">System initialized</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Configuration Modal -->
+    <div class="modal-overlay hidden" id="configModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalTitle">Tool Configuration</h2>
+                <button class="modal-close" id="modalClose">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Configuration form will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

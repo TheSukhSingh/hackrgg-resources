@@ -1,0 +1,1556 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tools - Hunter's Terminal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="tools.css" />
+  </head>
+  <body>
+    <!-- Animated Background -->
+    <div class="grid-bg"></div>
+    <div class="scan-lines"></div>
+    <div class="particles" id="particles"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar glass">
+      <div class="nav-container">
+        <!-- Main Workspace -->
+        <div class="workspace">
+          <div class="workspace-layout">
+            <!-- Tool Library -->
+            <div class="tool-library glass">
+              <div class="library-header">
+                <h3>Tool Library</h3>
+                <div class="search-box">
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="M21 21l-4.35-4.35"></path>
+                  </svg>
+                  <input
+                    type="text"
+                    placeholder="Search tools..."
+                    id="toolSearch"
+                  />
+                </div>
+              </div>
+
+              <div class="tool-categories">
+                <!-- Reconnaissance Category -->
+                <div class="category-section">
+                  <div
+                    class="category-header"
+                    onclick="toggleCategory('reconnaissance')"
+                  >
+                    <div class="category-info">
+                      <svg
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                      >
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="M21 21l-4.35-4.35"></path>
+                      </svg>
+                      <span>Reconnaissance</span>
+                    </div>
+                    <div class="category-count">14 tools</div>
+                    <svg
+                      class="category-arrow"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <polyline points="6,9 12,15 18,9"></polyline>
+                    </svg>
+                  </div>
+                  <div class="category-tools active" id="reconnaissance-tools">
+                    <div
+                      class="tool-item"
+                      draggable="true"
+                      data-tool="subfinder"
+                      data-category="reconnaissance"
+                    >
+                      <div class="tool-icon">
+                        <svg
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                        >
+                          <circle cx="12" cy="12" r="10"></circle>
+                          <circle cx="12" cy="12" r="6"></circle>
+                          <circle cx="12" cy="12" r="2"></circle>
+                        </svg>
+                      </div>
+                      <div class="tool-info">
+                        <span class="tool-name">Subfinder</span>
+                        <span class="tool-desc">Subdomain Discovery</span>
+                      </div>
+                      <div class="tool-meta">
+                        <span class="tool-time">30s</span>
+                        <span class="tool-type">SUBDOMAIN</span>
+                      </div>
+                    </div>
+
+                    <div
+                      class="tool-item"
+                      draggable="true"
+                      data-tool="crtsh"
+                      data-category="reconnaissance"
+                    >
+                      <div class="tool-icon">
+                        <svg
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                        >
+                          <rect
+                            x="2"
+                            y="3"
+                            width="20"
+                            height="14"
+                            rx="2"
+                            ry="2"
+                          ></rect>
+                          <line x1="8" y1="21" x2="16" y2="21"></line>
+                          <line x1="12" y1="17" x2="12" y2="21"></line>
+                        </svg>
+                      </div>
+                      <div class="tool-info">
+                        <span class="tool-name">crt.sh</span>
+                        <span class="tool-desc">Certificate Transparency</span>
+                      </div>
+                      <div class="tool-meta">
+                        <span class="tool-time">15s</span>
+                        <span class="tool-type">SUBDOMAIN</span>
+                      </div>
+                    </div>
+
+                    <div
+                      class="tool-item"
+                      draggable="true"
+                      data-tool="github-subdomain"
+                      data-category="reconnaissance"
+                    >
+                      <div class="tool-icon">
+                        <svg
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                        >
+                          <path
+                            d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"
+                          ></path>
+                        </svg>
+                      </div>
+                      <div class="tool-info">
+                        <span class="tool-name">Github Subdomain</span>
+                        <span class="tool-desc">GitHub Code Search</span>
+                      </div>
+                      <div class="tool-meta">
+                        <span class="tool-time">45s</span>
+                        <span class="tool-type">SUBDOMAIN</span>
+                      </div>
+                    </div>
+
+                    <div
+                      class="tool-item"
+                      draggable="true"
+                      data-tool="theharvester"
+                      data-category="reconnaissance"
+                    >
+                      <div class="tool-icon">
+                        <svg
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                        >
+                          <path
+                            d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+                          ></path>
+                          <polyline points="22,6 12,13 2,6"></polyline>
+                        </svg>
+                      </div>
+                      <div class="tool-info">
+                        <span class="tool-name">TheHarvester</span>
+                        <span class="tool-desc">Email & Domain Harvesting</span>
+                      </div>
+                      <div class="tool-meta">
+                        <span class="tool-time">2m</span>
+                        <span class="tool-type">MIXED</span>
+                      </div>
+                    </div>
+
+                    <div
+                      class="tool-item"
+                      draggable="true"
+                      data-tool="dnsx"
+                      data-category="reconnaissance"
+                    >
+                      <div class="tool-icon">
+                        <svg
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                        >
+                          <circle cx="12" cy="12" r="10"></circle>
+                          <line x1="2" y1="12" x2="22" y2="12"></line>
+                          <path
+                            d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"
+                          ></path>
+                        </svg>
+                      </div>
+                      <div class="tool-info">
+                        <span class="tool-name">DNSx</span>
+                        <span class="tool-desc">DNS Resolution & Probing</span>
+                      </div>
+                      <div class="tool-meta">
+                        <span class="tool-time">20s</span>
+                        <span class="tool-type">IP</span>
+                      </div>
+                    </div>
+
+                    <div
+                      class="tool-item"
+                      draggable="true"
+                      data-tool="naabu"
+                      data-category="reconnaissance"
+                    >
+                      <div class="tool-icon">
+                        <svg
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                        >
+                          <rect
+                            x="2"
+                            y="3"
+                            width="20"
+                            height="14"
+                            rx="2"
+                            ry="2"
+                          ></rect>
+                          <line x1="8" y1="21" x2="16" y2="21"></line>
+                          <line x1="12" y1="17" x2="12" y2="21"></line>
+                        </svg>
+                      </div>
+                      <div class="tool-info">
+                        <span class="tool-name">Naabu</span>
+                        <span class="tool-desc">Port Scanning</span>
+                      </div>
+                      <div class="tool-meta">
+                        <span class="tool-time">45s</span>
+                        <span class="tool-type">PORTS</span>
+                      </div>
+                    </div>
+
+                    <div
+                      class="tool-item"
+                      draggable="true"
+                      data-tool="httpx"
+                      data-category="reconnaissance"
+                    >
+                      <div class="tool-icon">
+                        <svg
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                        >
+                          <circle cx="12" cy="12" r="10"></circle>
+                          <line x1="2" y1="12" x2="22" y2="12"></line>
+                          <path
+                            d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"
+                          ></path>
+                        </svg>
+                      </div>
+                      <div class="tool-info">
+                        <span class="tool-name">HTTPx</span>
+                        <span class="tool-desc">HTTP Probing</span>
+                      </div>
+                      <div class="tool-meta">
+                        <span class="tool-time">1m</span>
+                        <span class="tool-type">URL</span>
+                      </div>
+                    </div>
+
+                    <div
+                      class="tool-item"
+                      draggable="true"
+                      data-tool="gau"
+                      data-category="reconnaissance"
+                    >
+                      <div class="tool-icon">
+                        <svg
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                        >
+                          <path
+                            d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"
+                          ></path>
+                          <polyline
+                            points="3.27,6.96 12,12.01 20.73,6.96"
+                          ></polyline>
+                          <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                        </svg>
+                      </div>
+                      <div class="tool-info">
+                        <span class="tool-name">Gau</span>
+                        <span class="tool-desc">URL Archive Fetching</span>
+                      </div>
+                      <div class="tool-meta">
+                        <span class="tool-time">1m</span>
+                        <span class="tool-type">URL</span>
+                      </div>
+                    </div>
+
+                    <div
+                      class="tool-item"
+                      draggable="true"
+                      data-tool="katana"
+                      data-category="reconnaissance"
+                    >
+                      <div class="tool-icon">
+                        <svg
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                        >
+                          <path
+                            d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"
+                          ></path>
+                          <line x1="16" y1="8" x2="2" y2="22"></line>
+                          <line x1="17.5" y1="15" x2="9" y2="15"></line>
+                        </svg>
+                      </div>
+                      <div class="tool-info">
+                        <span class="tool-name">Katana</span>
+                        <span class="tool-desc">Web Crawling</span>
+                      </div>
+                      <div class="tool-meta">
+                        <span class="tool-time">3m</span>
+                        <span class="tool-type">URL</span>
+                      </div>
+                    </div>
+
+                    <div
+                      class="tool-item"
+                      draggable="true"
+                      data-tool="whatweb"
+                      data-category="reconnaissance"
+                    >
+                      <div class="tool-icon">
+                        <svg
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                        >
+                          <circle cx="12" cy="12" r="10"></circle>
+                          <line x1="2" y1="12" x2="22" y2="12"></line>
+                          <path
+                            d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"
+                          ></path>
+                        </svg>
+                      </div>
+                      <div class="tool-info">
+                        <span class="tool-name">WhatWeb</span>
+                        <span class="tool-desc"
+                          >Web Technology Identification</span
+                        >
+                      </div>
+                      <div class="tool-meta">
+                        <span class="tool-time">1m</span>
+                        <span class="tool-type">RAW</span>
+                      </div>
+                    </div>
+
+                    <div
+                      class="tool-item"
+                      draggable="true"
+                      data-tool="arjun"
+                      data-category="reconnaissance"
+                    >
+                      <div class="tool-icon">
+                        <svg
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                        >
+                          <path
+                            d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"
+                          ></path>
+                        </svg>
+                      </div>
+                      <div class="tool-info">
+                        <span class="tool-name">Arjun</span>
+                        <span class="tool-desc">Parameter Discovery</span>
+                      </div>
+                      <div class="tool-meta">
+                        <span class="tool-time">3m</span>
+                        <span class="tool-type">PARAM</span>
+                      </div>
+                    </div>
+
+                    <div
+                      class="tool-item"
+                      draggable="true"
+                      data-tool="wafwoof"
+                      data-category="reconnaissance"
+                    >
+                      <div class="tool-icon">
+                        <svg
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                        >
+                          <rect
+                            x="3"
+                            y="11"
+                            width="18"
+                            height="11"
+                            rx="2"
+                            ry="2"
+                          ></rect>
+                          <circle cx="12" cy="16" r="1"></circle>
+                          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                        </svg>
+                      </div>
+                      <div class="tool-info">
+                        <span class="tool-name">Wafwoof</span>
+                        <span class="tool-desc">WAF Detection</span>
+                      </div>
+                      <div class="tool-meta">
+                        <span class="tool-time">30s</span>
+                        <span class="tool-type">RAW</span>
+                      </div>
+                    </div>
+
+                    <div
+                      class="tool-item"
+                      draggable="true"
+                      data-tool="gowitness"
+                      data-category="reconnaissance"
+                    >
+                      <div class="tool-icon">
+                        <svg
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                        >
+                          <path
+                            d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"
+                          ></path>
+                          <circle cx="12" cy="13" r="4"></circle>
+                        </svg>
+                      </div>
+                      <div class="tool-info">
+                        <span class="tool-name">Gowitness</span>
+                        <span class="tool-desc">Web Screenshot</span>
+                      </div>
+                      <div class="tool-meta">
+                        <span class="tool-time">2m</span>
+                        <span class="tool-type">RAW</span>
+                      </div>
+                    </div>
+
+                    <div
+                      class="tool-item"
+                      draggable="true"
+                      data-tool="paramspider"
+                      data-category="reconnaissance"
+                    >
+                      <div class="tool-icon">
+                        <svg
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                        >
+                          <circle cx="12" cy="12" r="10"></circle>
+                          <circle cx="12" cy="12" r="6"></circle>
+                          <circle cx="12" cy="12" r="2"></circle>
+                        </svg>
+                      </div>
+                      <div class="tool-info">
+                        <span class="tool-name">ParamSpider</span>
+                        <span class="tool-desc"
+                          >Parameter Discovery & Enumeration</span
+                        >
+                      </div>
+                      <div class="tool-meta">
+                        <span class="tool-time">1m</span>
+                        <span class="tool-type">PARAM</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Vulnerability Scanning Category -->
+                <div class="category-section">
+                  <div
+                    class="category-header"
+                    onclick="toggleCategory('vulnerability')"
+                  >
+                    <div class="category-info">
+                      <svg
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                      >
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="15" y1="9" x2="9" y2="15"></line>
+                        <line x1="9" y1="9" x2="15" y2="15"></line>
+                      </svg>
+                      <span>Vulnerability Scanning</span>
+                    </div>
+                    <div class="category-count">8 tools</div>
+                    <svg
+                      class="category-arrow"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <polyline points="6,9 12,15 18,9"></polyline>
+                    </svg>
+                  </div>
+                  <div class="category-tools" id="vulnerability-tools">
+                    <div
+                      class="tool-item"
+                      draggable="true"
+                      data-tool="nuclei"
+                      data-category="vulnerability"
+                    >
+                      <div class="tool-icon">
+                        <svg
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                        >
+                          <polygon
+                            points="13,2 3,14 12,14 11,22 21,10 12,10 13,2"
+                          ></polygon>
+                        </svg>
+                      </div>
+                      <div class="tool-info">
+                        <span class="tool-name">Nuclei</span>
+                        <span class="tool-desc"
+                          >Template-based Vulnerability Scanner</span
+                        >
+                      </div>
+                      <div class="tool-meta">
+                        <span class="tool-time">5m</span>
+                        <span class="tool-type">RAW</span>
+                      </div>
+                    </div>
+
+                    <div
+                      class="tool-item"
+                      draggable="true"
+                      data-tool="nikto"
+                      data-category="vulnerability"
+                    >
+                      <div class="tool-icon">
+                        <svg
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                        >
+                          <circle cx="12" cy="12" r="10"></circle>
+                          <line x1="15" y1="9" x2="9" y2="15"></line>
+                          <line x1="9" y1="9" x2="15" y2="15"></line>
+                        </svg>
+                      </div>
+                      <div class="tool-info">
+                        <span class="tool-name">Nikto</span>
+                        <span class="tool-desc">Web Server Scanner</span>
+                      </div>
+                      <div class="tool-meta">
+                        <span class="tool-time">3m</span>
+                        <span class="tool-type">RAW</span>
+                      </div>
+                    </div>
+
+                    <div
+                      class="tool-item"
+                      draggable="true"
+                      data-tool="dalfox"
+                      data-category="vulnerability"
+                    >
+                      <div class="tool-icon">
+                        <svg
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                        >
+                          <polygon
+                            points="7.86,2 16.14,2 22,7.86 22,16.14 16.14,22 7.86,22 2,16.14 2,7.86 7.86,2"
+                          ></polygon>
+                          <line x1="15" y1="9" x2="9" y2="15"></line>
+                          <line x1="9" y1="9" x2="15" y2="15"></line>
+                        </svg>
+                      </div>
+                      <div class="tool-info">
+                        <span class="tool-name">Dalfox</span>
+                        <span class="tool-desc">XSS Scanner</span>
+                      </div>
+                      <div class="tool-meta">
+                        <span class="tool-time">2m</span>
+                        <span class="tool-type">RAW</span>
+                      </div>
+                    </div>
+
+                    <div
+                      class="tool-item"
+                      draggable="true"
+                      data-tool="owasp-zap"
+                      data-category="vulnerability"
+                    >
+                      <div class="tool-icon">
+                        <svg
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                        >
+                          <rect
+                            x="3"
+                            y="11"
+                            width="18"
+                            height="11"
+                            rx="2"
+                            ry="2"
+                          ></rect>
+                          <circle cx="12" cy="16" r="1"></circle>
+                          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                        </svg>
+                      </div>
+                      <div class="tool-info">
+                        <span class="tool-name">OWASP ZAP</span>
+                        <span class="tool-desc">Security Testing Proxy</span>
+                      </div>
+                      <div class="tool-meta">
+                        <span class="tool-time">10m</span>
+                        <span class="tool-type">RAW</span>
+                      </div>
+                    </div>
+
+                    <div
+                      class="tool-item"
+                      draggable="true"
+                      data-tool="s3scanner"
+                      data-category="vulnerability"
+                    >
+                      <div class="tool-icon">
+                        <svg
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                        >
+                          <path
+                            d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"
+                          ></path>
+                        </svg>
+                      </div>
+                      <div class="tool-info">
+                        <span class="tool-name">S3Scanner</span>
+                        <span class="tool-desc">S3 Bucket Scanner</span>
+                      </div>
+                      <div class="tool-meta">
+                        <span class="tool-time">1m</span>
+                        <span class="tool-type">RAW</span>
+                      </div>
+                    </div>
+
+                    <div
+                      class="tool-item"
+                      draggable="true"
+                      data-tool="retirejs"
+                      data-category="vulnerability"
+                    >
+                      <div class="tool-icon">
+                        <svg
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                        >
+                          <polyline points="16,18 22,12 16,6"></polyline>
+                          <polyline points="8,6 2,12 8,18"></polyline>
+                        </svg>
+                      </div>
+                      <div class="tool-info">
+                        <span class="tool-name">Retire.js</span>
+                        <span class="tool-desc"
+                          >JavaScript Library Scanner</span
+                        >
+                      </div>
+                      <div class="tool-meta">
+                        <span class="tool-time">30s</span>
+                        <span class="tool-type">RAW</span>
+                      </div>
+                    </div>
+
+                    <div
+                      class="tool-item"
+                      draggable="true"
+                      data-tool="wpscan"
+                      data-category="vulnerability"
+                    >
+                      <div class="tool-icon">
+                        <svg
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                        >
+                          <circle cx="12" cy="12" r="10"></circle>
+                          <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+                          <line x1="9" y1="9" x2="9.01" y2="9"></line>
+                          <line x1="15" y1="9" x2="15.01" y2="9"></line>
+                        </svg>
+                      </div>
+                      <div class="tool-info">
+                        <span class="tool-name">WPScan</span>
+                        <span class="tool-desc"
+                          >WordPress Security Scanner</span
+                        >
+                      </div>
+                      <div class="tool-meta">
+                        <span class="tool-time">2m</span>
+                        <span class="tool-type">RAW</span>
+                      </div>
+                    </div>
+
+                    <div
+                      class="tool-item"
+                      draggable="true"
+                      data-tool="graphql"
+                      data-category="vulnerability"
+                    >
+                      <div class="tool-icon">
+                        <svg
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                        >
+                          <polygon
+                            points="12,2 22,8.5 22,15.5 12,22 2,15.5 2,8.5 12,2"
+                          ></polygon>
+                          <line x1="12" y1="22" x2="12" y2="15.5"></line>
+                          <polyline points="22,8.5 12,15.5 2,8.5"></polyline>
+                        </svg>
+                      </div>
+                      <div class="tool-info">
+                        <span class="tool-name">GraphQL</span>
+                        <span class="tool-desc">GraphQL Security Testing</span>
+                      </div>
+                      <div class="tool-meta">
+                        <span class="tool-time">1m</span>
+                        <span class="tool-type">RAW</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Exploitation Category -->
+                <div class="category-section">
+                  <div
+                    class="category-header"
+                    onclick="toggleCategory('exploitation')"
+                  >
+                    <div class="category-info">
+                      <svg
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                      >
+                        <polygon
+                          points="7.86,2 16.14,2 22,7.86 22,16.14 16.14,22 7.86,22 2,16.14 2,7.86 7.86,2"
+                        ></polygon>
+                        <line x1="15" y1="9" x2="9" y2="15"></line>
+                        <line x1="9" y1="9" x2="15" y2="15"></line>
+                      </svg>
+                      <span>Exploitation</span>
+                    </div>
+                    <div class="category-count">7 tools</div>
+                    <svg
+                      class="category-arrow"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <polyline points="6,9 12,15 18,9"></polyline>
+                    </svg>
+                  </div>
+                  <div class="category-tools" id="exploitation-tools">
+                    <div
+                      class="tool-item"
+                      draggable="true"
+                      data-tool="sqlmap"
+                      data-category="exploitation"
+                    >
+                      <div class="tool-icon">
+                        <svg
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                        >
+                          <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                          <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                          <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                        </svg>
+                      </div>
+                      <div class="tool-info">
+                        <span class="tool-name">SQLMap</span>
+                        <span class="tool-desc">SQL Injection Testing</span>
+                      </div>
+                      <div class="tool-meta">
+                        <span class="tool-time">5m</span>
+                        <span class="tool-type">RAW</span>
+                      </div>
+                    </div>
+
+                    <div
+                      class="tool-item"
+                      draggable="true"
+                      data-tool="commix"
+                      data-category="exploitation"
+                    >
+                      <div class="tool-icon">
+                        <svg
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                        >
+                          <rect
+                            x="2"
+                            y="3"
+                            width="20"
+                            height="14"
+                            rx="2"
+                            ry="2"
+                          ></rect>
+                          <line x1="8" y1="21" x2="16" y2="21"></line>
+                          <line x1="12" y1="17" x2="12" y2="21"></line>
+                        </svg>
+                      </div>
+                      <div class="tool-info">
+                        <span class="tool-name">Commix</span>
+                        <span class="tool-desc">Command Injection Testing</span>
+                      </div>
+                      <div class="tool-meta">
+                        <span class="tool-time">3m</span>
+                        <span class="tool-type">RAW</span>
+                      </div>
+                    </div>
+
+                    <div
+                      class="tool-item"
+                      draggable="true"
+                      data-tool="fuxploider"
+                      data-category="exploitation"
+                    >
+                      <div class="tool-icon">
+                        <svg
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                        >
+                          <path
+                            d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+                          ></path>
+                          <polyline points="14,2 14,8 20,8"></polyline>
+                          <line x1="16" y1="13" x2="8" y2="13"></line>
+                          <line x1="16" y1="17" x2="8" y2="17"></line>
+                          <polyline points="10,9 9,9 8,9"></polyline>
+                        </svg>
+                      </div>
+                      <div class="tool-info">
+                        <span class="tool-name">FUXploider</span>
+                        <span class="tool-desc">File Upload Testing</span>
+                      </div>
+                      <div class="tool-meta">
+                        <span class="tool-time">2m</span>
+                        <span class="tool-type">RAW</span>
+                      </div>
+                    </div>
+
+                    <div
+                      class="tool-item"
+                      draggable="true"
+                      data-tool="dotdotpwn"
+                      data-category="exploitation"
+                    >
+                      <div class="tool-icon">
+                        <svg
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                        >
+                          <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+                        </svg>
+                      </div>
+                      <div class="tool-info">
+                        <span class="tool-name">DotDotPwn</span>
+                        <span class="tool-desc"
+                          >Directory Traversal Testing</span
+                        >
+                      </div>
+                      <div class="tool-meta">
+                        <span class="tool-time">1m</span>
+                        <span class="tool-type">RAW</span>
+                      </div>
+                    </div>
+
+                    <div
+                      class="tool-item"
+                      draggable="true"
+                      data-tool="ssrfmap"
+                      data-category="exploitation"
+                    >
+                      <div class="tool-icon">
+                        <svg
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                        >
+                          <circle cx="12" cy="12" r="10"></circle>
+                          <path d="M8 12l2 2 4-4"></path>
+                        </svg>
+                      </div>
+                      <div class="tool-info">
+                        <span class="tool-name">SSRFmap</span>
+                        <span class="tool-desc">SSRF Testing</span>
+                      </div>
+                      <div class="tool-meta">
+                        <span class="tool-time">2m</span>
+                        <span class="tool-type">RAW</span>
+                      </div>
+                    </div>
+
+                    <div
+                      class="tool-item"
+                      draggable="true"
+                      data-tool="xsstrike"
+                      data-category="exploitation"
+                    >
+                      <div class="tool-icon">
+                        <svg
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                        >
+                          <polygon
+                            points="7.86,2 16.14,2 22,7.86 22,16.14 16.14,22 7.86,22 2,16.14 2,7.86 7.86,2"
+                          ></polygon>
+                          <line x1="15" y1="9" x2="9" y2="15"></line>
+                          <line x1="9" y1="9" x2="15" y2="15"></line>
+                        </svg>
+                      </div>
+                      <div class="tool-info">
+                        <span class="tool-name">XSStrike</span>
+                        <span class="tool-desc">Advanced XSS Detection</span>
+                      </div>
+                      <div class="tool-meta">
+                        <span class="tool-time">3m</span>
+                        <span class="tool-type">RAW</span>
+                      </div>
+                    </div>
+
+                    <div
+                      class="tool-item"
+                      draggable="true"
+                      data-tool="inql"
+                      data-category="exploitation"
+                    >
+                      <div class="tool-icon">
+                        <svg
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                        >
+                          <polygon
+                            points="12,2 22,8.5 22,15.5 12,22 2,15.5 2,8.5 12,2"
+                          ></polygon>
+                          <line x1="12" y1="22" x2="12" y2="15.5"></line>
+                          <polyline points="22,8.5 12,15.5 2,8.5"></polyline>
+                        </svg>
+                      </div>
+                      <div class="tool-info">
+                        <span class="tool-name">InQL</span>
+                        <span class="tool-desc">GraphQL Security Testing</span>
+                      </div>
+                      <div class="tool-meta">
+                        <span class="tool-time">2m</span>
+                        <span class="tool-type">RAW</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Brute Force Category -->
+                <div class="category-section">
+                  <div
+                    class="category-header"
+                    onclick="toggleCategory('bruteforce')"
+                  >
+                    <div class="category-info">
+                      <svg
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                      >
+                        <rect
+                          x="3"
+                          y="11"
+                          width="18"
+                          height="11"
+                          rx="2"
+                          ry="2"
+                        ></rect>
+                        <circle cx="12" cy="16" r="1"></circle>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                      </svg>
+                      <span>Brute Force / Fuzzing</span>
+                    </div>
+                    <div class="category-count">3 tools</div>
+                    <svg
+                      class="category-arrow"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <polyline points="6,9 12,15 18,9"></polyline>
+                    </svg>
+                  </div>
+                  <div class="category-tools" id="bruteforce-tools">
+                    <div
+                      class="tool-item"
+                      draggable="true"
+                      data-tool="ffuf"
+                      data-category="bruteforce"
+                    >
+                      <div class="tool-icon">
+                        <svg
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                        >
+                          <polygon
+                            points="13,2 3,14 12,14 11,22 21,10 12,10 13,2"
+                          ></polygon>
+                        </svg>
+                      </div>
+                      <div class="tool-info">
+                        <span class="tool-name">FFuF</span>
+                        <span class="tool-desc">Fast Web Fuzzer</span>
+                      </div>
+                      <div class="tool-meta">
+                        <span class="tool-time">2m</span>
+                        <span class="tool-type">ENDPOINT</span>
+                      </div>
+                    </div>
+
+                    <div
+                      class="tool-item"
+                      draggable="true"
+                      data-tool="hydra"
+                      data-category="bruteforce"
+                    >
+                      <div class="tool-icon">
+                        <svg
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                        >
+                          <rect
+                            x="3"
+                            y="11"
+                            width="18"
+                            height="11"
+                            rx="2"
+                            ry="2"
+                          ></rect>
+                          <circle cx="12" cy="16" r="1"></circle>
+                          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                        </svg>
+                      </div>
+                      <div class="tool-info">
+                        <span class="tool-name">Hydra</span>
+                        <span class="tool-desc">Network Login Cracker</span>
+                      </div>
+                      <div class="tool-meta">
+                        <span class="tool-time">5m</span>
+                        <span class="tool-type">CREDS</span>
+                      </div>
+                    </div>
+
+                    <div
+                      class="tool-item"
+                      draggable="true"
+                      data-tool="gobuster"
+                      data-category="bruteforce"
+                    >
+                      <div class="tool-icon">
+                        <svg
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                        >
+                          <path
+                            d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"
+                          ></path>
+                          <polyline
+                            points="3.27,6.96 12,12.01 20.73,6.96"
+                          ></polyline>
+                          <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                        </svg>
+                      </div>
+                      <div class="tool-info">
+                        <span class="tool-name">Gobuster</span>
+                        <span class="tool-desc"
+                          >Directory/File Brute Forcer</span
+                        >
+                      </div>
+                      <div class="tool-meta">
+                        <span class="tool-time">3m</span>
+                        <span class="tool-type">ENDPOINT</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Cracking Category -->
+                <div class="category-section">
+                  <div
+                    class="category-header"
+                    onclick="toggleCategory('cracking')"
+                  >
+                    <div class="category-info">
+                      <svg
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                      >
+                        <rect
+                          x="3"
+                          y="11"
+                          width="18"
+                          height="11"
+                          rx="2"
+                          ry="2"
+                        ></rect>
+                        <circle cx="12" cy="16" r="1"></circle>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                      </svg>
+                      <span>Cracking / Identity</span>
+                    </div>
+                    <div class="category-count">2 tools</div>
+                    <svg
+                      class="category-arrow"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <polyline points="6,9 12,15 18,9"></polyline>
+                    </svg>
+                  </div>
+                  <div class="category-tools" id="cracking-tools">
+                    <div
+                      class="tool-item"
+                      draggable="true"
+                      data-tool="john"
+                      data-category="cracking"
+                    >
+                      <div class="tool-icon">
+                        <svg
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                        >
+                          <rect
+                            x="3"
+                            y="11"
+                            width="18"
+                            height="11"
+                            rx="2"
+                            ry="2"
+                          ></rect>
+                          <circle cx="12" cy="16" r="1"></circle>
+                          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                        </svg>
+                      </div>
+                      <div class="tool-info">
+                        <span class="tool-name">John the Ripper</span>
+                        <span class="tool-desc">Password Hash Cracking</span>
+                      </div>
+                      <div class="tool-meta">
+                        <span class="tool-time">10m</span>
+                        <span class="tool-type">CREDS</span>
+                      </div>
+                    </div>
+
+                    <div
+                      class="tool-item"
+                      draggable="true"
+                      data-tool="jwt-crack"
+                      data-category="cracking"
+                    >
+                      <div class="tool-icon">
+                        <svg
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                        >
+                          <circle cx="12" cy="12" r="10"></circle>
+                          <polygon points="10,8 16,12 10,16 10,8"></polygon>
+                        </svg>
+                      </div>
+                      <div class="tool-info">
+                        <span class="tool-name">JWT-Crack</span>
+                        <span class="tool-desc">JWT Token Cracking</span>
+                      </div>
+                      <div class="tool-meta">
+                        <span class="tool-time">5m</span>
+                        <span class="tool-type">CREDS</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Canvas Area -->
+          <div class="canvas-area">
+            <div class="canvas-header">
+              <h2>Workflow Canvas</h2>
+              <div class="canvas-stats">
+                <span id="toolCount">0 tools</span>
+              </div>
+            </div>
+
+            <div class="canvas-container">
+              <div class="canvas glass" id="workflowCanvas">
+                <!-- NEW: inner wrapper that we scale/pan as a single unit -->
+                <div id="canvasContent" class="canvas-content">
+                  <svg
+                    id="connectionLayer"
+                    class="connection-layer"
+                    xmlns="http://www.w3.org/2000/svg"
+                  ></svg>
+
+                  <div class="workflow-boxes" id="workflowBoxes">
+                    <div
+                      class="workflow-box empty"
+                      id="box-0"
+                      data-box-index="0"
+                    >
+                      <div class="box-content">
+                        <div class="box-placeholder">
+                          <svg
+                            width="32"
+                            height="32"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                          >
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                          </svg>
+                          <span>Drop tool here</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <!-- /#canvasContent -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Terminal Panel -->
+          <div class="terminal-panel glass">
+            <div class="terminal-header">
+              <div class="terminal-controls">
+                <div class="terminal-dot red"></div>
+                <div class="terminal-dot yellow"></div>
+                <div class="terminal-dot green"></div>
+              </div>
+              <div class="terminal-title">Terminal Output</div>
+              <div class="terminal-status">
+                <div class="status-dot"></div>
+                <span>Ready</span>
+              </div>
+            </div>
+            <div class="terminal-content">
+              <div class="terminal-output" id="terminalOutput">
+                <div class="terminal-line">
+                  <span class="terminal-prompt"
+                    >[14:30:25] root@pentest-suite:~$
+                  </span>
+                  <span class="terminal-text"
+                    >Welcome to Hunter's Terminal</span
+                  >
+                </div>
+                <div class="terminal-line">
+                  <span class="terminal-prompt"
+                    >[14:30:25] root@pentest-suite:~$
+                  </span>
+                  <span class="terminal-text"
+                    >Ready for reconnaissance workflow</span
+                  >
+                  <div class="terminal-line">
+                    <span class="terminal-prompt">├─ </span>
+                    <span class="terminal-text">Tools: Ready</span>
+                  </div>
+                  <div class="terminal-line">
+                    <span class="terminal-prompt">├─ </span>
+                    <span class="terminal-text">Status: Standby</span>
+                  </div>
+                  <div class="terminal-line">
+                    <span class="terminal-prompt">└─ </span>
+                    <span class="terminal-text">Waiting for input...</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Tool Configuration Modal -->
+    <div class="modal" id="toolConfigModal">
+      <div class="modal-backdrop" onclick="closeToolConfig()"></div>
+      <div class="modal-content glass">
+        <div class="modal-header">
+          <h2 id="configToolName">Tool Configuration</h2>
+          <button class="modal-close" onclick="closeToolConfig()">×</button>
+        </div>
+        <div class="modal-body">
+          <div class="config-form" id="configForm">
+            <div class="form-group">
+              <label class="form-label">Domain/Target</label>
+              <input
+                type="text"
+                class="form-input"
+                id="configDomain"
+                placeholder="example.com"
+              />
+            </div>
+            <div class="form-group">
+              <label class="checkbox-option">
+                <input type="checkbox" id="configSilent" />
+                <span class="checkbox-custom"></span>
+                <span class="checkbox-label">Silent Mode (--silent)</span>
+              </label>
+            </div>
+            <div class="form-actions">
+              <button class="glass-button" onclick="closeToolConfig()">
+                Cancel
+              </button>
+              <button class="cyber-button" onclick="saveToolConfig()">
+                Save Configuration
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+      <span id="toastMessage"></span>
+    </div>
+
+    <!-- Connection Modal -->
+    <div class="modal" id="connectionModal">
+      <div class="modal-backdrop" onclick="closeConnectionModal()"></div>
+      <div class="modal-content glass">
+        <div class="modal-header">
+          <h2>Connect Tools</h2>
+          <button class="modal-close" onclick="closeConnectionModal()">
+            ×
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="connection-info">
+            <div class="connection-source">
+              <h4>From: <span id="sourceToolName"></span></h4>
+              <p>Output: <span id="sourceOutput"></span></p>
+            </div>
+            <div class="connection-arrow">
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12,5 19,12 12,19"></polyline>
+              </svg>
+            </div>
+            <div class="connection-target">
+              <h4>To: <span id="targetToolName"></span></h4>
+              <p>Input: <span id="targetInput"></span></p>
+            </div>
+          </div>
+          <div class="connection-actions">
+            <button class="glass-button" onclick="closeConnectionModal()">
+              Cancel
+            </button>
+            <button class="cyber-button" onclick="confirmConnection()">
+              Connect Tools
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="tools.js"></script>
+  </body>
+</html>
